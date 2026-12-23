@@ -6,12 +6,14 @@ const slides: Slide[] = [
         image: "/images/photos/potluck.webp",
         alt: "A table covered in pasta, cinnamon rolls, grapes, roasted vegetables, and a charcuterie board",
         title: "Potluck",
+        body: "A team potluck with homemade pasta, cinnamon rolls, and plenty to share!",
         focus: "50% 75%",
     },
     {
         image: "/images/photos/team-night.webp",
         alt: "About twenty ACM Design members squeezed together for a photo under yellow and blue streamers",
         title: "The team",
+        body: "The people behind ACM Design, all squeezed into one photo!",
         focus: "50% 70%",
     },
     {
