@@ -11,6 +11,12 @@ npm run dev
 
 `npm run build` type-checks and builds to `dist/`. `npm run lint` runs ESLint.
 
+## Edit text in the browser
+
+Run `npm run dev`, open the site, and press **Edit text** in the bottom left corner. Click any text, type, and press Enter. It saves straight to the file in `src`, so commit it like any other change. Esc cancels, and **Undo** reverts the last save.
+
+Hold ⌘ (or Ctrl) to click links and buttons normally while editing. Dates and other text put together in code can't be edited this way. The editor isn't part of the production build.
+
 ## Update the content
 
 Most changes only touch a file in `src/data`:
