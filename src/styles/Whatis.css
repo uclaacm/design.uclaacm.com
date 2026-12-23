@@ -1,156 +1,103 @@
-/* ── Scroll-in animation ── */
-
-.whatis__scroll-in {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
-}
-
-.whatis__scroll-in--visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ── Whatis Section ── */
-
-.whatis {
-  background: #ffffff;
-  padding: 120px 8% 80px;
-}
-
-/* ── Top row: intro text + fox ── */
-
 .whatis__top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: 56px;
+    display: grid;
+    gap: 32px;
+    align-items: end;
+    margin-bottom: clamp(48px, 6vw, 80px);
 }
 
 .whatis__intro {
-  flex: 1;
-  max-width: 52%;
-}
-
-.whatis__title {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 700;
-  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
-  margin: 0 0 16px 0;
-  color: #111111;
-  line-height: 1.2;
-}
-
-/* "What is" — same black-to-gray gradient as hero title */
-.whatis__title--dark {
-  background: linear-gradient(to bottom, #111111 0%, #555555 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* "ACM Design?" — same 45° orange gradient as "everyone." */
-.whatis__title--gradient {
-  background: linear-gradient(45deg, #F87C1B 0%, #FEC55C 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.whatis__body {
-  font-family: 'Open Sans', sans-serif;
-  font-weight: 600;
-  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
-  color: #444444;
-  line-height: 1.75;
-  margin: 0;
-}
-
-/* Sleepy fox — vertically aligned with intro text */
-.whatis__fox-wrap {
-  position: relative;
-  flex-shrink: 0;
-  margin-left: 40px;
-  margin-bottom: -30px;
-  width: clamp(260px, 35vw, 480px);
+    display: grid;
+    gap: 16px;
 }
 
 .whatis__fox {
-  width: 100%;
-  height: auto;
-  display: block;
+    position: relative;
+    width: min(100%, 440px);
+    margin-inline: auto;
 }
 
-/* Floating z's from the fox's mouth */
+/* Snores drift up from the fox's nose. */
 .whatis__z {
-  position: absolute;
-  left: 14%;
-  bottom: 32%;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 700;
-  color: #F87C1B;
-  pointer-events: none;
-  opacity: 0;
-  animation: fox-z 2.7s ease-in-out infinite;
+    position: absolute;
+    bottom: 40%;
+    left: 9%;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--orange);
+    opacity: 0;
+    animation: whatis-z 3.6s linear infinite;
 }
 
-.whatis__z--1 { font-size: 1.1rem; animation-delay: 0s; }
-.whatis__z--2 { font-size: 1.4rem; animation-delay: 0.9s;  left: 17%; bottom: 38%; }
-.whatis__z--3 { font-size: 1.0rem; animation-delay: 1.8s;  left: 11%; bottom: 26%; }
+.whatis__z:nth-of-type(2) { animation-delay: 1.2s; }
+.whatis__z:nth-of-type(3) { animation-delay: 2.4s; }
 
-@keyframes fox-z {
-  0%   { opacity: 0;   transform: translateY(0)      scale(0.7) rotate(-8deg);  }
-  15%  { opacity: 1;   transform: translateY(-12px)  scale(1)   rotate(8deg);   }
-  40%  { opacity: 1;   transform: translateY(-40px)  scale(1.05) rotate(-6deg); }
-  70%  { opacity: 0.6; transform: translateY(-70px)  scale(1.1) rotate(6deg);   }
-  100% { opacity: 0;   transform: translateY(-95px)  scale(1.2) rotate(-4deg);  }
+@keyframes whatis-z {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+    20% { opacity: 1; }
+    65% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-14px, -84px) scale(1.3) rotate(-10deg); }
 }
 
-/* ── Cards row ── */
-
-.whatis__cards {
-  display: flex;
-  gap: 36px;
+.whatis__work {
+    display: grid;
+    gap: 40px;
 }
 
-.whatis__card {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+.whatis__item {
+    display: grid;
+    gap: 24px;
+    align-content: start;
 }
 
-.whatis__card-img-wrap {
-  overflow: hidden;
-  border-radius: 14px;
-  margin-bottom: 18px;
+.whatis__picture {
+    overflow: hidden;
+    border-radius: var(--radius-m);
 }
 
-.whatis__card-img {
-  width: 100%;
-  height: auto;
-  border-radius: 0;
-  display: block;
-  margin-bottom: 0;
-  transform: scale(1.12);
-  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  will-change: transform;
-  pointer-events: none;
+.whatis__picture img {
+    width: 100%;
+    height: auto;
+    transition: transform 300ms var(--ease-out);
 }
 
-.whatis__card-title {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
-  color: #111111;
-  margin: 0 0 10px 0;
-  line-height: 1.3;
+.whatis__title {
+    margin-bottom: 8px;
+    font-size: 1.375rem;
 }
 
-.whatis__card-body {
-  font-family: 'Open Sans', sans-serif;
-  font-weight: 600;
-  font-size: clamp(0.88rem, 1.05vw, 0.975rem);
-  color: #555555;
-  line-height: 1.7;
-  margin: 0;
+.whatis__body {
+    max-width: 44ch;
+    color: var(--ink-soft);
+}
+
+/* Picture beside text on large phones and tablets, columns on desktop. */
+@media (min-width: 560px) and (max-width: 899px) {
+    .whatis__item {
+        grid-template-columns: 220px 1fr;
+        gap: 32px;
+        align-items: center;
+    }
+}
+
+@media (min-width: 900px) {
+    .whatis__top {
+        grid-template-columns: 1.25fr 1fr;
+        gap: 64px;
+    }
+
+    .whatis__work {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatis__z {
+        opacity: 1;
+        animation: none;
+    }
+
+    .whatis__z:nth-of-type(2) { transform: translate(-10px, -24px); }
+    .whatis__z:nth-of-type(3) { transform: translate(-4px, -48px); }
 }

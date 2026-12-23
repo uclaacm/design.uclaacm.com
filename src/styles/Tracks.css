@@ -1,0 +1,141 @@
+.tracks__head {
+    display: grid;
+    gap: 16px;
+    margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.tracks__head .section-title {
+    max-width: 20ch;
+}
+
+.tracks__grid {
+    display: grid;
+    gap: 20px;
+}
+
+/* Colors and the diamond timeline come from our track announcement posters. */
+.track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding: clamp(28px, 4vw, 52px);
+    overflow: hidden;
+    border-radius: var(--radius-l);
+}
+
+.track--design {
+    --fill: var(--blue);
+    color: #2e1606;
+    background: linear-gradient(200deg, #ffd58a 0%, #ffb055 45%, #fe8d3c 100%);
+}
+
+.track--dev {
+    --fill: var(--amber);
+    color: #ffffff;
+    background: linear-gradient(200deg, #2f78d6 0%, #1f5fc4 45%, #1748a8 100%);
+}
+
+/* oversized logomark in the corner */
+.track::before {
+    content: "";
+    position: absolute;
+    top: -110px;
+    right: -110px;
+    width: 280px;
+    height: 280px;
+    border: 3px solid currentColor;
+    border-radius: 64px;
+    opacity: 0.14;
+    transform: rotate(45deg);
+}
+
+.track__head {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    max-width: 34ch;
+    font-size: 1.125rem;
+}
+
+.track__name {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+}
+
+.track__step {
+    position: relative;
+    padding: 0 0 26px 52px;
+}
+
+.track__step:last-child {
+    padding-bottom: 0;
+}
+
+/* dashed connector */
+.track__step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 36px;
+    bottom: 0;
+    left: 13px;
+    border-left: 2px dashed currentColor;
+    opacity: 0.5;
+}
+
+/* diamond outline, with the fill on top */
+.track__step::before,
+.track__step-title::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid currentColor;
+    border-radius: 5px;
+    transform: rotate(45deg);
+}
+
+.track__step-title::before {
+    background: var(--fill);
+    opacity: 0;
+    transform: rotate(45deg) scale(0.5);
+    transition: opacity 200ms ease, transform 260ms var(--ease-out);
+    transition-delay: calc(var(--i) * 80ms);
+}
+
+.track--seen .track__step-title::before {
+    opacity: 1;
+    transform: rotate(45deg);
+}
+
+.track__step-title {
+    margin: 0;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+}
+
+.track__step-body {
+    max-width: 46ch;
+    line-height: 1.55;
+}
+
+.track__meta {
+    margin-top: auto;
+    font-weight: 600;
+}
+
+@media (min-width: 860px) {
+    .tracks__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track__step-title::before {
+        transform: rotate(45deg);
+        transition: opacity 200ms ease;
+    }
+}

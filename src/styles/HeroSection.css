@@ -1,152 +1,213 @@
-/* ── HeroSection ── */
-
 .hero {
-  position: relative;
-  width: 100%;
-  height: 110vh;
-  flex-shrink: 0;
-  overflow: hidden;
-  background: #ffffff;
-  user-select: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(24px, 4svh, 48px);
+    min-height: min(calc(100svh - var(--header-h)), 1000px);
+    padding-top: clamp(40px, 7svh, 88px);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    /* dotted artboard, as on our posters */
+    background: radial-gradient(circle, rgba(249, 115, 19, 0.2) 1.25px, transparent 1.75px) 50% 0 / 28px 28px;
 }
 
-/* Fox + background combined */
-.hero__fox-bg {
-  position: absolute;
-  top: 63%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 52%;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  z-index: 2;
+.hero__copy {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    text-align: center;
 }
-
-/* ── Title ── */
 
 .hero__title {
-  position: absolute;
-  top: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  white-space: nowrap;
-  z-index: 10;
+    font-size: clamp(2.5rem, 1.35rem + 4.6vw, 5rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    margin-bottom: clamp(14px, 2vw, 28px); /* clears the cursor */
+    text-wrap: wrap;
 }
 
-.hero__title h1 {
-  margin: 0;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  font-size: clamp(1.6rem, 3.6vw, 3.8rem);
-  line-height: 1.4;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2em;
+.hero__lead {
+    max-width: 50ch;
 }
 
-/* "Design education, for" — subtle top-black to bottom-dark-gray gradient */
-.title-main {
-  background: linear-gradient(to bottom, #111111 0%, #555555 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 4px;
 }
 
-/* Wrapper needed for the absolute-positioned selection box */
-.title-everyone-wrapper {
-  position: relative;
-  display: inline-block;
-  width: 0;
-  overflow: visible;
+/* ── "everyone." drawn as a selection ──
+   The box is clipped to nothing at its top-left corner and opens to its
+   bottom-right. The cursor layer is the size of the box, so moving it by
+   its own width and height on the same curve keeps the tip on the corner. */
+
+.hero__word {
+    position: relative;
+    display: inline-block;
+    margin-left: 0.12em;
 }
 
-/* Clips the text to the wrapper width while it grows */
-.title-everyone-clip {
-  display: block;
-  overflow: hidden;
-  white-space: nowrap;
+.hero__word .orange {
+    display: inline-block;
+    padding: 0 0.12em 0.06em 0.06em;
 }
 
-/* "everyone." — 45° orange gradient (bottom-left #F87C1B → top-right #FEC55C) */
-.title-everyone {
-  background: linear-gradient(45deg, #F87C1B 0%, #FEC55C 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
+.hero__word-reveal {
+    display: block;
+    animation: hero-open 800ms 350ms var(--ease-in-out) backwards;
 }
 
-/* Figma-style selection box around "everyone." */
-.title-box {
-  position: absolute;
-  inset: -6px -5px;
-  border: 1.8px solid #F87C1B;
-  pointer-events: none;
+.hero__box {
+    --handle: radial-gradient(circle, var(--select) 4px, transparent 4.5px);
+    position: absolute;
+    inset: -4px;
+    background:
+        var(--handle) 0 0 / 10px 10px,
+        var(--handle) 100% 0 / 10px 10px,
+        var(--handle) 0 100% / 10px 10px,
+        var(--handle) 100% 100% / 10px 10px;
+    background-repeat: no-repeat;
 }
 
-/* Corner handles */
-.title-box__handle {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3B82F6;
-}
-.title-box__handle--tl { top: -4px;    left: -4px;  }
-.title-box__handle--tr { top: -4px;    right: -4px; }
-.title-box__handle--bl { bottom: -4px; left: -4px;  }
-.title-box__handle--br { bottom: -4px; right: -4px; }
-
-/* ── Floating element base ── */
-
-.float-el {
-  position: absolute;
-  pointer-events: auto;
-  user-select: none;
-  will-change: transform;
-  z-index: 5;
-  cursor: pointer;
+.hero__box::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    z-index: -1;
+    border: 2px solid var(--orange);
 }
 
-.float-el img {
-  display: block;
+.hero__cursor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: hero-drag 800ms 350ms var(--ease-in-out) backwards;
 }
 
-/* ── Ambient float keyframes ── */
-
-@keyframes hero-float-a {
-  0%, 100% { transform: translateY(0px);           }
-  50%       { transform: translateY(-8px);          }
+.hero__cursor img {
+    position: absolute;
+    top: 100%;
+    left: 100%;
+    width: clamp(30px, 3.2vw, 46px);
+    max-width: none;
+    margin: -2px 0 0 -4px;
 }
 
-@keyframes hero-float-b {
-  0%, 100% { transform: translate(0px,  0px);       }
-  35%       { transform: translate(4px, -7px);       }
-  70%       { transform: translate(-3px, 4px);       }
+@keyframes hero-open {
+    from { clip-path: inset(-6px 100% 100% -6px); }
+    to { clip-path: inset(-6px -6px -6px -6px); }
 }
 
-/* ── Floating element positions + ambient animation ── */
+@keyframes hero-drag {
+    from { transform: translate(-100%, -100%); }
+}
 
-.float-button-on    { top: 30%;    left: 7%;   animation: hero-float-a 3.0s ease-in-out infinite; }
-.float-button-off   { top: 39%;    left: 7%;   animation: hero-float-b 3.6s ease-in-out infinite; animation-delay: -1.2s; }
-.float-pantone-left { top: 54%;    left: 16%;  animation: hero-float-a 4.1s ease-in-out infinite; animation-delay: -0.7s; }
-.float-lines        { top: 80%;    left: 6%;   animation: hero-float-b 3.3s ease-in-out infinite; animation-delay: -2.0s; }
-.float-cursor       { top: 20%;    right: 16%; animation: hero-float-a 2.8s ease-in-out infinite; animation-delay: -1.5s; }
-.float-unchecked    { top: 42%;    right: 16%; animation: hero-float-b 3.7s ease-in-out infinite; animation-delay: -0.4s; }
-.float-checked      { top: 55%;    right: 16%; animation: hero-float-a 3.2s ease-in-out infinite; animation-delay: -1.8s; }
-.float-dots         { top: 61%;    right: 6%;  animation: hero-float-b 4.3s ease-in-out infinite; animation-delay: -0.9s; }
-.float-pantone-right { bottom: 2%; right: 6%;  animation: hero-float-a 3.8s ease-in-out infinite; animation-delay: -1.3s; }
-.float-scroll       { bottom: 3%;  left: 22%;  animation: hero-float-b 3.5s ease-in-out infinite; animation-delay: -2.2s; }
+/* ── Fox and floating objects ── */
 
-/* ── Floating element sizes ── */
+.hero__stage {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    width: min(1240px, 100%);
+    margin-inline: auto;
+}
 
-.float-button-on img,
-.float-button-off img  { width: 110px;  }
-.float-pantone-left img { width: 134px; }
-.float-cursor img       { width: 62px;  }
-.float-unchecked img,
-.float-checked img      { width: 68px;  }
-.float-pantone-right img { width: 168px; }
-.float-scroll img       { width: 198px; }
+.hero__fox {
+    width: min(82vw, 54svh, 600px);
+    height: auto;
+    margin-inline: auto;
+    pointer-events: none;
+}
+
+.float {
+    position: absolute;
+    cursor: grab;
+    will-change: transform;
+}
+
+.float:active {
+    cursor: grabbing;
+}
+
+.float img {
+    width: 100%;
+}
+
+.float[data-selected="true"] {
+    outline: 1.5px solid var(--select);
+    outline-offset: 5px;
+}
+
+.float__bob {
+    animation: hero-bob 3.8s ease-in-out infinite alternate;
+}
+
+.float:nth-of-type(even) .float__bob {
+    animation-duration: 4.6s;
+    animation-delay: -2.1s;
+}
+
+@keyframes hero-bob {
+    from { transform: translateY(5px); }
+    to { transform: translateY(-5px); }
+}
+
+.float--toggle-a { top: -6%; left: 7%; width: 112px; }
+.float--toggle-b { top: 10%; left: 7%; width: 112px; }
+.float--swatch-a { top: 40%; left: 14%; width: 138px; }
+.float--slider { bottom: 7%; left: 4%; width: 190px; }
+.float--check-a { top: -4%; right: 13%; width: 84px; }
+.float--check-b { top: 16%; right: 13%; width: 84px; }
+.float--swatch-b { right: 5%; bottom: 8%; width: 168px; }
+
+.hero__lasso {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    border: 1.5px solid var(--select);
+    background: rgba(59, 130, 246, 0.08);
+    pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+    .float--toggle-a,
+    .float--toggle-b { left: 3%; width: 88px; }
+    .float--swatch-a { left: 4%; width: 112px; }
+    .float--slider { display: none; }
+    .float--check-a,
+    .float--check-b { right: 5%; width: 72px; }
+    .float--swatch-b { right: 2%; width: 128px; }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        min-height: 0;
+        gap: 44px;
+    }
+
+    .hero__word {
+        margin-left: 0;
+    }
+
+    .float--toggle-a { top: -7%; left: 6%; width: 64px; }
+    .float--toggle-b { display: none; }
+    .float--swatch-a { display: none; }
+    .float--check-a { top: -8%; right: 24%; width: 52px; }
+    .float--check-b { top: -8%; right: 9%; width: 52px; }
+    .float--swatch-b { right: 3%; bottom: -2%; width: 92px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__word-reveal,
+    .hero__cursor,
+    .float__bob {
+        animation: none;
+    }
+}
