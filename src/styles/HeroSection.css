@@ -28,14 +28,6 @@
     text-wrap: wrap;
 }
 
-.hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 4px;
-}
-
 /* Dragging or lassoing on the canvas shouldn't also highlight text. */
 .hero[data-busy] {
     user-select: none;
@@ -173,7 +165,7 @@
 }
 
 .hero__fox {
-    width: min(82vw, 54svh, 600px);
+    width: min(82vw, 62svh, 600px);
     height: auto;
     margin-inline: auto;
     pointer-events: none;

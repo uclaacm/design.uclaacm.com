@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
 import { useFloaters } from "./useFloaters"
 import { useResizable } from "./useResizable"
 import "../../styles/HeroSection.css"
@@ -49,10 +48,6 @@ function HeroSection() {
                         </span>
                     </span>
                 </h1>
-                <div className="hero__actions">
-                    <Link to="/#join" className="btn btn--primary">Join Us</Link>
-                    <Link to="/events" className="btn btn--secondary">Events</Link>
-                </div>
             </div>
 
             <div className="hero__stage">
