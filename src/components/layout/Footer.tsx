@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { EMAIL, LINKS } from "../../data/site"
 import "../../styles/Footer.css"
@@ -7,6 +8,22 @@ const socials = [
     { label: "Instagram", href: LINKS.instagram, icon: "/images/InstagramLogo.svg" },
     { label: "Email", href: `mailto:${EMAIL}`, icon: "/images/EmailLogo.svg" },
 ]
+
+/** Loops like the clouds and the floating shapes never end, so people need a way to stop them. */
+function MotionToggle() {
+    const [paused, setPaused] = useState(() => localStorage.getItem("motion") === "paused")
+
+    useEffect(() => {
+        document.documentElement.dataset.motion = paused ? "paused" : "on"
+        localStorage.setItem("motion", paused ? "paused" : "on")
+    }, [paused])
+
+    return (
+        <button type="button" className="footer__motion" onClick={() => setPaused(!paused)}>
+            {paused ? "Play animations" : "Pause animations"}
+        </button>
+    )
+}
 
 function Footer() {
     return (
@@ -32,6 +49,7 @@ function Footer() {
                     <li><Link to="/clients">Clients</Link></li>
                     <li><Link to="/resources">Resources</Link></li>
                     <li><a href={LINKS.acm}>ACM at UCLA</a></li>
+                    <li><MotionToggle /></li>
                 </ul>
             </div>
 

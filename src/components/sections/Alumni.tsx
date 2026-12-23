@@ -17,7 +17,7 @@ function Alumni() {
                         </button>
                     ))}
                 </div>
-                <dl className="alumni__card">
+                <dl className="alumni__card" key={year}>
                     {current.roles.map(({ role, names }) => (
                         <div key={role}>
                             <dt>{role}</dt>

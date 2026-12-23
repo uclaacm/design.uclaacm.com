@@ -80,7 +80,7 @@
     }
 
     /* the logomark's diamond marks where you are */
-    .header__link.active::after {
+    .header__link::after {
         content: "";
         position: absolute;
         bottom: 4px;
@@ -90,6 +90,15 @@
         margin-left: -3px;
         border-radius: 1px;
         background: var(--orange);
+        opacity: 0;
+        transform: translateY(4px) rotate(45deg);
+        transition: opacity 150ms ease, transform 200ms var(--ease-out);
+    }
+
+    .header__link:hover::after,
+    .header__link:focus-visible::after,
+    .header__link.active::after {
+        opacity: 1;
         transform: rotate(45deg);
     }
 
@@ -205,5 +214,10 @@
 
     .header__nav {
         transform: none;
+    }
+
+    .header__link::after {
+        transform: rotate(45deg);
+        transition: opacity 150ms ease;
     }
 }

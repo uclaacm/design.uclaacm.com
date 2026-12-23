@@ -33,7 +33,7 @@
 .track--dev {
     --fill: var(--amber);
     color: #ffffff;
-    background: linear-gradient(200deg, #2f78d6 0%, #1f5fc4 45%, #1748a8 100%);
+    background: linear-gradient(200deg, #2668c4 0%, #1c58b8 45%, #1748a8 100%);
 }
 
 /* oversized logomark in the corner */
@@ -117,14 +117,11 @@
     line-height: 1.45;
 }
 
-.track__step-body {
-    max-width: 46ch;
-    line-height: 1.55;
-}
-
-.track__meta {
-    margin-top: auto;
-    font-weight: 600;
+@media (hover: hover) and (pointer: fine) {
+    .track--seen .track__step:hover .track__step-title::before {
+        transform: rotate(135deg) scale(1.2);
+        transition-delay: 0s;
+    }
 }
 
 @media (min-width: 860px) {
@@ -134,7 +131,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .track__step-title::before {
+    .track__step-title::before,
+    .track--seen .track__step:hover .track__step-title::before {
         transform: rotate(45deg);
         transition: opacity 200ms ease;
     }

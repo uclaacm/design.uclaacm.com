@@ -60,3 +60,13 @@
     font-size: 1.25rem;
     line-height: 1.5;
 }
+
+.alumni__card > div {
+    transition: opacity 200ms ease;
+}
+
+@starting-style {
+    .alumni__card > div {
+        opacity: 0;
+    }
+}

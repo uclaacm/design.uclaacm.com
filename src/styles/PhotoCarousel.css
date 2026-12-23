@@ -100,7 +100,6 @@
 
 .photos__arrow:disabled {
     opacity: 0.4;
-    cursor: default;
 }
 
 .photos__dots {
@@ -122,7 +121,7 @@
     width: 10px;
     height: 10px;
     border-radius: 2px;
-    background: #d9cfc6;
+    background: #a08873;
     transform: rotate(45deg);
     transition: background-color 200ms ease, transform 200ms var(--ease-out);
 }
@@ -134,7 +133,7 @@
 
 @media (hover: hover) and (pointer: fine) {
     .photos__slide[data-active="false"] {
-        cursor: pointer;
+        cursor: var(--cursor-pointer);
     }
 
     .photos__arrow:hover:not(:disabled) {

@@ -28,6 +28,12 @@
     transition: transform 160ms var(--ease-out), background-color 200ms ease;
 }
 
+.footer__socials img {
+    /* deepens the brand orange so the icons stand out from the sky */
+    filter: brightness(0.68) saturate(1.5);
+    transition: transform 200ms var(--ease-out);
+}
+
 .footer__socials a:active {
     transform: scale(0.95);
 }
@@ -48,7 +54,14 @@
     column-gap: 28px;
 }
 
-.footer__links a {
+.footer__motion {
+    padding-inline: 0;
+    border: 0;
+    background: none;
+}
+
+.footer__links a,
+.footer__motion {
     display: block;
     padding-block: 10px;
     text-decoration: none;
@@ -59,6 +72,11 @@
         background-color: #ffffff;
     }
 
+    .footer__socials a:hover img {
+        transform: rotate(-8deg) scale(1.06);
+    }
+
+    .footer__motion:hover,
     .footer__email:hover,
     .footer__links a:hover {
         text-decoration: underline;
@@ -133,6 +151,11 @@
         left: 72%;
     }
 
+    .footer__motion {
+        display: none;
+    }
+
+    .footer__socials a:hover img,
     .footer__socials a:active {
         transform: none;
     }

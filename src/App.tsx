@@ -31,20 +31,55 @@ function ScrollManager() {
     return null
 }
 
+/** Dragging across a link to highlight it shouldn't also follow it. */
+function useSelectableLinks() {
+    useEffect(() => {
+        let x = 0
+        let y = 0
+        const onDown = (e: PointerEvent) => {
+            x = e.clientX
+            y = e.clientY
+        }
+        const onClick = (e: MouseEvent) => {
+            const dragged = e.detail > 0 && Math.hypot(e.clientX - x, e.clientY - y) > 4
+            if (!dragged || !window.getSelection()?.toString()) return
+            e.preventDefault()
+            e.stopPropagation()
+        }
+        document.addEventListener("pointerdown", onDown, true)
+        document.addEventListener("click", onClick, true)
+        return () => {
+            document.removeEventListener("pointerdown", onDown, true)
+            document.removeEventListener("click", onClick, true)
+        }
+    }, [])
+}
+
+/** Keyed by path, so each page fades in. */
+function Pages() {
+    const { pathname } = useLocation()
+    return (
+        <div className="page" key={pathname}>
+            <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/events" element={<EventsPage />} />
+                <Route path="/clients" element={<ClientsPage />} />
+                <Route path="/resources" element={<ResourcesPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+        </div>
+    )
+}
+
 function App() {
+    useSelectableLinks()
     return (
         <BrowserRouter>
             <ScrollManager />
             <Header />
             <main id="main">
-                <Routes>
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/about" element={<AboutPage />} />
-                    <Route path="/events" element={<EventsPage />} />
-                    <Route path="/clients" element={<ClientsPage />} />
-                    <Route path="/resources" element={<ResourcesPage />} />
-                    <Route path="*" element={<NotFoundPage />} />
-                </Routes>
+                <Pages />
             </main>
             <Footer />
         </BrowserRouter>

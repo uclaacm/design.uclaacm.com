@@ -26,10 +26,23 @@
     font-size: 17cqw;
     letter-spacing: -0.02em;
     transform: rotate(45deg);
+    transition: transform 300ms var(--ease-out);
 }
 
 .portrait__mark > span {
     transform: rotate(-45deg);
+    transition: transform 300ms var(--ease-out);
+}
+
+/* the diamond turns, the initials stay upright */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    li:hover > * > .portrait .portrait__mark {
+        transform: rotate(135deg);
+    }
+
+    li:hover > * > .portrait .portrait__mark > span {
+        transform: rotate(-135deg);
+    }
 }
 
 .portrait--all {
