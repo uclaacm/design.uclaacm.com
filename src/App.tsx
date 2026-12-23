@@ -5,6 +5,7 @@ import Footer from './components/layout/Footer'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import EventsPage from './pages/EventsPage'
+import ClientsPage from './pages/ClientsPage'
 import SelectionRect from './components/common/SelectionRect'
 
 function ScrollToTop() {
@@ -23,6 +24,7 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/events" element={<EventsPage />} />
+                <Route path="/clients" element={<ClientsPage />} />
             </Routes>
             <Footer />
         </BrowserRouter>
