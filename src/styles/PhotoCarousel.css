@@ -83,7 +83,7 @@
     border-radius: 50%;
     background: var(--cream);
     color: var(--brown);
-    transition: transform 160ms var(--ease-out), background-color 200ms ease, opacity 200ms ease;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease;
 }
 
 .photos__arrow svg {
@@ -94,12 +94,8 @@
     stroke-linejoin: round;
 }
 
-.photos__arrow:active:not(:disabled) {
+.photos__arrow:active {
     transform: scale(0.95);
-}
-
-.photos__arrow:disabled {
-    opacity: 0.4;
 }
 
 .photos__dots {
@@ -136,7 +132,7 @@
         cursor: var(--cursor-pointer);
     }
 
-    .photos__arrow:hover:not(:disabled) {
+    .photos__arrow:hover {
         background: var(--orange-deep);
         color: #ffffff;
     }
