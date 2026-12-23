@@ -1,0 +1,60 @@
+.portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+}
+
+.portrait--blank {
+    container-type: inline-size;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+/* rounded diamond, after the logomark */
+.portrait__mark {
+    display: grid;
+    place-items: center;
+    width: 46cqw;
+    aspect-ratio: 1;
+    border-radius: 24%;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 17cqw;
+    letter-spacing: -0.02em;
+    transform: rotate(45deg);
+}
+
+.portrait__mark > span {
+    transform: rotate(-45deg);
+}
+
+.portrait--all {
+    background: var(--cream);
+}
+
+.portrait--all .portrait__mark {
+    background: linear-gradient(-45deg, #ffc764, #ffd98f);
+    color: var(--brown);
+}
+
+.portrait--design {
+    background: var(--peach);
+}
+
+.portrait--design .portrait__mark {
+    background: linear-gradient(-45deg, #fe8d3c, #ffb055);
+    color: #2e1606;
+}
+
+.portrait--dev {
+    background: var(--sky);
+}
+
+.portrait--dev .portrait__mark {
+    background: linear-gradient(-45deg, #1748a8, #2f78d6);
+    color: #ffffff;
+}

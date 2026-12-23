@@ -1,0 +1,63 @@
+.board {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 16px;
+    margin-top: 40px;
+}
+
+.board__name {
+    margin-top: 18px;
+    font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem);
+}
+
+.board__role,
+.roster__role {
+    color: var(--ink-soft);
+    line-height: 1.45;
+}
+
+.board__role {
+    margin-top: 4px;
+}
+
+@media (min-width: 640px) {
+    .board {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px 28px;
+    }
+}
+
+@media (min-width: 960px) {
+    .board {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 48px 32px;
+    }
+}
+
+.roster {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 20px 32px;
+    margin-top: 36px;
+}
+
+.roster__item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.roster__portrait {
+    flex: 0 0 76px;
+}
+
+.roster__portrait .portrait {
+    aspect-ratio: 1;
+    border-radius: 18px;
+    object-position: 50% 20%;
+}
+
+.roster__name {
+    font-size: 1.125rem;
+    line-height: 1.3;
+}
