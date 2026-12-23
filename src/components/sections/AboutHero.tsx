@@ -9,11 +9,11 @@ function AboutHero() {
                         <h1 className="page-title">
                             <span className="ink">About</span> <span className="orange">ACM Design</span>
                         </h1>
-                        <p className="about-motto">Form follows function.</p>
+                        <p className="about-motto">Form follows function</p>
                         <p className="lead">
                             Our mission is to design, manage, and support the visual identity of ACM at
-                            UCLA. We make the club’s branding, event banners, and everything in between,
-                            and we teach UI/UX and front-end to the UCLA community along the way.
+                            UCLA. We create the club's branding, event banners, and more elements,
+                            while also doing workshops to teach UI/UX to the UCLA community.
                         </p>
                     </div>
                     <div className="about-art intro__art">

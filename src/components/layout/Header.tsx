@@ -54,7 +54,7 @@ function Header() {
                         ))}
                     </ul>
                     <Link to="/#join" className="btn btn--primary header__join" onClick={close}>
-                        Join us
+                        Join Us
                     </Link>
                 </nav>
             </div>

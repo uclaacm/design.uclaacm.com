@@ -5,9 +5,8 @@ function NotFoundPage() {
         <section className="intro">
             <div className="container intro__grid">
                 <div className="intro__text">
-                    <h1 className="page-title ink">This page isn’t here</h1>
-                    <p className="lead">The link may be old, or the address may have a typo.</p>
-                    <Link to="/" className="btn btn--primary">Go to the home page</Link>
+                    <h1 className="page-title ink">Page not found</h1>
+                    <Link to="/" className="btn btn--primary">Go home</Link>
                 </div>
                 <img className="intro__art" src="/images/Sleepy-Fox.svg" width="451" height="187" alt="The ACM Design fox, asleep" />
             </div>

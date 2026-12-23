@@ -5,7 +5,7 @@ export interface Slide {
     image: string
     alt: string
     title: string
-    body: string
+    body?: string
     /** object-position, for photos whose subject isn't centered. */
     focus?: string
 }
@@ -51,7 +51,7 @@ function PhotoCarousel({ slides, label, start = 0 }: { slides: Slide[]; label: s
                             <img src={image} alt={alt} loading="lazy" draggable="false" style={{ objectPosition: focus }} />
                             <figcaption className="photos__caption">
                                 <h3 className="photos__title">{title}</h3>
-                                <p>{body}</p>
+                                {body && <p>{body}</p>}
                             </figcaption>
                         </figure>
                     </li>

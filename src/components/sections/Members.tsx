@@ -25,7 +25,7 @@ function Members() {
             <section className="section section--flush">
                 <div className="container">
                     <h2 className="section-title">
-                        <span className="ink">Meet our</span> <span className="orange">board</span>
+                        <span className="ink">Meet Our</span> <span className="orange">Board</span>
                     </h2>
                     <ul className="board">
                         {board.map((member) => (
@@ -42,7 +42,7 @@ function Members() {
             <section className="section section--flush">
                 <div className="container">
                     <h2 className="section-title">
-                        <span className="ink">Meet our</span> <span className="orange">officers</span>
+                        <span className="ink">Meet Our</span> <span className="orange">Officers</span>
                     </h2>
                     <MemberList members={officers} />
                 </div>
@@ -51,7 +51,7 @@ function Members() {
             <section className="section section--flush">
                 <div className="container">
                     <h2 className="section-title">
-                        <span className="ink">Meet our</span> <span className="orange">interns</span>
+                        <span className="ink">Meet Our</span> <span className="orange">Interns</span>
                     </h2>
                     <MemberList members={interns} />
                 </div>

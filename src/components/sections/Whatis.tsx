@@ -6,18 +6,18 @@ const PARALLAX = 12
 const work = [
     {
         image: "/images/New-visual-core.svg",
-        title: "ACM’s visual core",
-        body: "We design and look after ACM at UCLA’s identity: the logos, wordmarks, motifs, and banners for every committee.",
+        title: "ACM's visual core",
+        body: "We create and manage ACM at UCLA's visual identity, including the logos, wordmarks, motifs, banners, and complete visual identities of each committee.",
     },
     {
         image: "/images/Accessible-Design.svg",
         title: "Accessible design education",
-        body: "We run workshops and events that teach UI/UX and front-end to all of UCLA. No prior experience required.",
+        body: "We host a multitude of workshops and events to teach UI/UX design to the UCLA community— no prior experience required!",
     },
     {
         image: "/images/Client-Project.svg",
         title: "Client projects",
-        body: "We work with startups, student organizations, and small businesses on interfaces that look good and scale well.",
+        body: "We work with startups, UCLA student organizations, and small businesses to create beautifully designed and scalable interfaces.",
     },
 ]
 
@@ -45,9 +45,9 @@ function Whatis() {
                             <span className="ink">What is</span> <span className="orange">ACM Design?</span>
                         </h2>
                         <p className="lead">
-                            We design, manage, and support the visual identity of ACM at UCLA.
-                            We also teach what we know, so anyone on campus can learn to design and
-                            build for the web.
+                            Our mission is to design, manage, and support the visual identity of ACM at
+                            UCLA. We create the club's branding, event banners, and more elements,
+                            while also doing workshops to teach UI/UX to the UCLA community.
                         </p>
                     </div>
                     <div className="whatis__fox">
@@ -60,7 +60,7 @@ function Whatis() {
 
                 <ul className="whatis__work">
                     {work.map(({ image, title, body }) => (
-                        <li key={title} className="whatis__item">
+                        <li key={title} className="whatis__item rise">
                             <div className="frame" onPointerMove={tilt} onPointerLeave={untilt}>
                                 <div className="whatis__picture">
                                     <img src={image} width="360" height="360" loading="lazy" alt="" />

@@ -26,11 +26,7 @@ function Tracks() {
         <section className="section section--flush" id="tracks">
             <div className="container">
                 <div className="tracks__head">
-                    <h2 className="section-title ink">Start from zero, finish with something real</h2>
-                    <p className="lead">
-                        Every fall we run two hands-on workshop series. Come to one session or all of
-                        them. Just bring a laptop.
-                    </p>
+                    <h2 className="section-title ink">Workshop Tracks</h2>
                 </div>
 
                 <div className="tracks__grid" ref={ref}>
@@ -38,19 +34,15 @@ function Tracks() {
                         <article key={track.id} className={`track track--${track.id}`}>
                             <header className="track__head">
                                 <h3 className="track__name">{track.name}</h3>
-                                <p>{track.tagline}</p>
+                                <p>{track.when}, {track.where}</p>
                             </header>
                             <ol className="track__steps">
                                 {track.steps.map((step, i) => (
-                                    <li key={step.title} className="track__step" style={{ "--i": i } as React.CSSProperties}>
-                                        <h4 className="track__step-title">{step.title}</h4>
-                                        <p className="track__step-body">{step.summary}</p>
+                                    <li key={step} className="track__step" style={{ "--i": i } as React.CSSProperties}>
+                                        <h4 className="track__step-title">{step}</h4>
                                     </li>
                                 ))}
                             </ol>
-                            <p className="track__meta">
-                                Fall 2026 met {track.when}, in {track.where}.
-                            </p>
                         </article>
                     ))}
                 </div>

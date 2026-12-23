@@ -7,25 +7,17 @@ function ResourcesPage() {
             <section className="intro resources__intro">
                 <div className="container intro__text">
                     <h1 className="page-title ink">Resources</h1>
-                    <p className="lead">
-                        Missed a workshop, or want to keep going after one? These are free places to
-                        learn, plus everything you need to use ACM’s brand.
-                    </p>
                 </div>
             </section>
             <div className="container section section--flush resources">
-                {resourceGroups.map(({ title, intro, items }) => (
+                {resourceGroups.map(({ title, items }) => (
                     <section key={title} className="resources__group">
-                        <div className="resources__head">
-                            <h2>{title}</h2>
-                            <p>{intro}</p>
-                        </div>
+                        <h2 className="resources__title">{title}</h2>
                         <ul>
-                            {items.map(({ label, href, description }) => (
+                            {items.map(({ label, href }) => (
                                 <li key={label}>
-                                    <a className="resource" href={href} target="_blank" rel="noopener noreferrer">
-                                        <span className="resource__label">{label}</span>
-                                        <span className="resource__body">{description}</span>
+                                    <a className="row-link" href={href} target="_blank" rel="noopener noreferrer">
+                                        {label}
                                     </a>
                                 </li>
                             ))}

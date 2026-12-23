@@ -9,7 +9,7 @@ function buildMailto(form: FormData): string {
     const body = [
         field("message"),
         "",
-        field("name"),
+        `${field("firstName")} ${field("lastName")}`,
         field("organization"),
     ].join("\n").trim()
     return `mailto:${EMAIL}?subject=${encodeURIComponent(field("subject"))}&body=${encodeURIComponent(body)}`
@@ -29,22 +29,20 @@ function ClientsContact() {
             <div className="container">
                 <div className="contact">
                     <div className="contact__intro">
-                        <h2 className="section-title ink">Tell us about your project</h2>
-                        <p className="lead">
-                            What are you making, who is it for, and when do you need it? A few
-                            sentences is plenty to start.
-                        </p>
-                        <p>
-                            Or write to us at <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-                        </p>
+                        <h2 className="section-title ink">Contact Us</h2>
+                        <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
                     </div>
 
                     <form className="contact__form" onSubmit={handleSubmit}>
                         <label className="contact__field">
-                            Name
-                            <input type="text" name="name" autoComplete="name" required />
+                            First name
+                            <input type="text" name="firstName" autoComplete="given-name" required />
                         </label>
                         <label className="contact__field">
+                            Last name
+                            <input type="text" name="lastName" autoComplete="family-name" required />
+                        </label>
+                        <label className="contact__field contact__field--wide">
                             Organization (optional)
                             <input type="text" name="organization" autoComplete="organization" />
                         </label>
@@ -57,11 +55,11 @@ function ClientsContact() {
                             <textarea name="message" rows={6} required />
                         </label>
                         <div className="contact__field--wide contact__actions">
-                            <button type="submit" className="btn btn--primary">Write the email</button>
+                            <button type="submit" className="btn btn--primary">Send message</button>
                             <p role="status">
                                 {opened
-                                    ? "Your email app should have a draft ready. Press send there to reach us."
-                                    : "Opens a draft in your email app, ready to send."}
+                                    ? "Check your email app and press send there."
+                                    : "Opens in your email app."}
                             </p>
                         </div>
                     </form>
