@@ -107,8 +107,10 @@ export function useFloaters(onToggle: (id: string) => void) {
         }
 
         measure()
+        // Watch the children too: resizing "everyone." moves the stage down.
         const observer = new ResizeObserver(measure)
         observer.observe(canvas)
+        for (const child of canvas.children) observer.observe(child)
         return () => {
             observer.disconnect()
             cancelAnimationFrame(frame)
@@ -133,7 +135,7 @@ export function useFloaters(onToggle: (id: string) => void) {
     const onPointerDown = (e: ReactPointerEvent<HTMLElement>) => {
         if (e.button !== 0 || gesture.current) return
         const target = e.target as HTMLElement
-        if (target.closest("a, button")) return
+        if (target.closest("a, button, h1, [data-handle]")) return
         const id = target.closest<HTMLElement>("[data-float]")?.dataset.float ?? null
 
         // On touch, a swipe that starts on an object should still scroll the page.
@@ -159,6 +161,7 @@ export function useFloaters(onToggle: (id: string) => void) {
         }
         gesture.current = { kind: id ? "drag" : "lasso", id, startX: x, startY: y, moved: false, origins }
         e.currentTarget.setPointerCapture(e.pointerId)
+        e.currentTarget.dataset.busy = ""
         wake.current()
     }
 
@@ -189,6 +192,7 @@ export function useFloaters(onToggle: (id: string) => void) {
         const g = gesture.current
         if (!g) return
         gesture.current = null
+        delete e.currentTarget.dataset.busy
         drawLasso(null)
         wake.current()
         if (g.kind === "drag") {

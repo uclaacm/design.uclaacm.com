@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import { useFloaters } from "./useFloaters"
+import { useResizable } from "./useResizable"
 import "../../styles/HeroSection.css"
 
 /** Objects around the fox. Click one with an `alt` image to flip its state. */
@@ -24,30 +25,33 @@ function HeroSection() {
             return next
         })
 
+    const { wordRef, handleProps, sliderProps } = useResizable()
     const { canvasRef, lassoRef, selected, handlers } = useFloaters(toggle)
 
     return (
         <section className="hero" ref={canvasRef} {...handlers}>
             <div className="container hero__copy">
-                <h1 className="hero__title">
-                    <span className="ink">Design education, for</span>{" "}
-                    <span className="hero__word">
+                {/* Named by its two phrases, so the resize handle isn't read as part of the heading. */}
+                <h1 className="hero__title" aria-labelledby="hero-line hero-word">
+                    <span className="hero__line"><span className="ink" id="hero-line">Design education, for</span></span>
+                    <span className="hero__word" ref={wordRef}>
                         <span className="hero__word-reveal">
-                            <span className="orange">everyone.</span>
-                            <span className="hero__box" aria-hidden="true" />
+                            <span className="orange" id="hero-word">everyone.</span>
+                            <span className="hero__box">
+                                <span className="hero__handle hero__handle--tl" {...handleProps(-1, -1)} />
+                                <span className="hero__handle hero__handle--tr" {...handleProps(1, -1)} />
+                                <span className="hero__handle hero__handle--bl" {...handleProps(-1, 1)} />
+                                <span className="hero__handle hero__handle--br" {...handleProps(1, 1)} {...sliderProps} />
+                            </span>
                         </span>
                         <span className="hero__cursor" aria-hidden="true">
                             <img src="/images/Cursor.svg" alt="" draggable="false" />
                         </span>
                     </span>
                 </h1>
-                <p className="lead hero__lead">
-                    We’re UCLA’s student design committee. We teach free UI/UX and front-end
-                    workshops, and you don’t need any experience to join in.
-                </p>
                 <div className="hero__actions">
-                    <Link to="/#join" className="btn btn--primary">Join ACM Design</Link>
-                    <Link to="/events" className="btn btn--secondary">See our workshops</Link>
+                    <Link to="/#join" className="btn btn--primary">Join Us</Link>
+                    <Link to="/events" className="btn btn--secondary">Events</Link>
                 </div>
             </div>
 
@@ -69,7 +73,7 @@ function HeroSection() {
                         aria-hidden="true"
                     >
                         <div className="float__bob">
-                            <img src={alt && flipped.has(id) ? alt : src} alt="" draggable="false" />
+                            <img key={String(flipped.has(id))} src={alt && flipped.has(id) ? alt : src} alt="" draggable="false" />
                         </div>
                     </div>
                 ))}
