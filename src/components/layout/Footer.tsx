@@ -1,45 +1,48 @@
-import { useEffect, useRef, useState } from "react"
+import { Link } from "react-router-dom"
+import { EMAIL, LINKS } from "../../data/site"
 import "../../styles/Footer.css"
 
+const socials = [
+    { label: "Discord", href: LINKS.discord, icon: "/images/DiscordLogo.svg" },
+    { label: "Instagram", href: LINKS.instagram, icon: "/images/InstagramLogo.svg" },
+    { label: "Email", href: `mailto:${EMAIL}`, icon: "/images/EmailLogo.svg" },
+]
+
 function Footer() {
-    const ref = useRef<HTMLDivElement>(null)
-    const [mountainY, setMountainY] = useState(80)
-    const [mountainOpacity, setMountainOpacity] = useState(0)
-
-    useEffect(() => {
-        const handleScroll = () => {
-            const el = ref.current
-            if (!el) return
-            const rect = el.getBoundingClientRect()
-            const windowHeight = window.innerHeight
-            const progress = Math.max(0, Math.min(1, (windowHeight - rect.top) / (windowHeight * 0.6)))
-            setMountainY((1 - progress) * 80)
-            setMountainOpacity(progress)
-        }
-        window.addEventListener('scroll', handleScroll, { passive: true })
-        handleScroll()
-        return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
-
     return (
-        <div id="Footer" ref={ref}>
-            <img src="/images/FooterSky.svg" className="footer__sky" alt="" />
-            <img src="/images/cloud1.svg" className="footer__cloud1" alt="" />
-            <img src="/images/cloud2.svg" className="footer__cloud2" alt="" />
-            <img src="/images/Mountains.svg" className="footer__mountains" style={{ transform: `translateX(-50%) translateY(${mountainY}px)`, opacity: mountainOpacity }} alt="" />
-            <img src="/images/FooterForeground.svg" className="footer__bg" alt="" />
-            <div className="footer__socials">
-                <a href="https://discord.gg/pZH6NCRhH" target="_blank" rel="noopener noreferrer">
-                    <img src="/images/DiscordLogo.svg" alt="Discord" />
-                </a>
-                <a href="https://www.instagram.com/ucladesign/" target="_blank" rel="noopener noreferrer">
-                    <img src="/images/InstagramLogo.svg" alt="Instagram" />
-                </a>
-                <a href="mailto:design@uclaacm.com">
-                    <img src="/images/EmailLogo.svg" alt="Email" />
-                </a>
+        <footer className="footer">
+            <div className="container footer__content">
+                <ul className="footer__socials">
+                    {socials.map(({ label, href, icon }) => (
+                        <li key={label}>
+                            <a
+                                href={href}
+                                aria-label={label}
+                                {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                            >
+                                <img src={icon} width="36" height="36" alt="" />
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <a className="footer__email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                <ul className="footer__links">
+                    <li><Link to="/events">Events</Link></li>
+                    <li><Link to="/about">About</Link></li>
+                    <li><Link to="/clients">Clients</Link></li>
+                    <li><Link to="/resources">Resources</Link></li>
+                    <li><a href={LINKS.acm}>ACM at UCLA</a></li>
+                </ul>
             </div>
-        </div>
+
+            <div className="footer__scene" aria-hidden="true">
+                <img src="/images/cloud1.svg" className="footer__cloud" alt="" />
+                <img src="/images/cloud2.svg" className="footer__cloud footer__cloud--late" alt="" />
+                <img src="/images/Mountains.svg" className="footer__mountains" width="776" height="276" loading="lazy" alt="" />
+                <img src="/images/FooterForeground.svg" className="footer__land" width="1440" height="811" loading="lazy" alt="" />
+            </div>
+        </footer>
     )
 }
+
 export default Footer

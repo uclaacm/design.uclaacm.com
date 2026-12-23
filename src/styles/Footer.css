@@ -1,98 +1,139 @@
-html, body, #root {
-    height: 100%;
-}
-
-#root {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-#Footer {
-    margin-top: auto;
-    width: 100%;
-    line-height: 0;
+.footer {
     position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffffff 0%, #c9ecf5 55%, #e9f8fb 100%);
 }
 
-.footer__bg {
-    width: 100%;
-    display: block;
+.footer__content {
     position: relative;
-    z-index: 3;
+    z-index: 4;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding-top: clamp(48px, 7vw, 88px);
+    text-align: center;
 }
 
 .footer__socials {
-    position: absolute;
-    top: -48px;
-    left: 0;
-    width: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 24px;
-    padding: 24px 0;
-    z-index: 3;
+    gap: 8px;
 }
 
 .footer__socials a {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease;
+}
+
+.footer__socials a:active {
+    transform: scale(0.95);
+}
+
+.footer__email {
+    padding-block: 6px;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+}
+
+.footer__links {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 28px;
 }
 
-.footer__socials img {
-    width: 36px;
-    height: 36px;
-    transition: opacity 0.2s;
+.footer__links a {
+    display: block;
+    padding-block: 10px;
+    text-decoration: none;
 }
 
-.footer__socials a:hover img {
-    opacity: 0.75;
+@media (hover: hover) and (pointer: fine) {
+    .footer__socials a:hover {
+        background-color: #ffffff;
+    }
+
+    .footer__email:hover,
+    .footer__links a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+    }
 }
 
-.footer__sky {
-    position: absolute;
-    top: 0;
-    left: 0;
+/* ── Landscape ── */
+
+.footer__scene {
+    position: relative;
+    margin-top: clamp(40px, 4vw, 64px);
+}
+
+.footer__land {
+    position: relative;
+    z-index: 3;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-}
-
-.footer__cloud1 {
-    position: absolute;
-    top: 10%;
-    left: -200px;
-    width: 180px;
-    z-index: 2;
-    animation: drift-right 35s linear infinite;
-}
-
-.footer__cloud2 {
-    position: absolute;
-    top: 12%;
-    left: -200px;
-    width: 180px;
-    z-index: 1;
-    animation: drift-right 35s linear infinite;
-    animation-delay: -20s;
-}
-
-@keyframes drift-right {
-    from { transform: translateX(0); }
-    to   { transform: translateX(calc(100vw + 200px)); }
-}
-
-@keyframes drift-left {
-    from { transform: translateX(0); }
-    to   { transform: translateX(calc(-100vw - 200px)); }
+    height: auto;
 }
 
 .footer__mountains {
     position: absolute;
-    bottom: 55%;
-    left: 50%;
-    width: 55%;
+    bottom: 60%;
+    left: 22.5%;
     z-index: 1;
+    width: 55%;
+    height: auto;
+}
+
+.footer__cloud {
+    position: absolute;
+    top: 0;
+    left: -200px;
+    z-index: 2;
+    width: clamp(96px, 12vw, 180px);
+    animation: footer-drift 60s linear infinite;
+}
+
+.footer__cloud--late {
+    top: 8%;
+    z-index: 0;
+    animation-delay: -34s;
+}
+
+@keyframes footer-drift {
+    to { transform: translateX(calc(100vw + 400px)); }
+}
+
+/* The mountains rise as the footer scrolls in. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .footer__mountains {
+            animation: footer-rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 100%;
+        }
+    }
+
+    @keyframes footer-rise {
+        from { transform: translateY(45%); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer__cloud {
+        left: 12%;
+        animation: none;
+    }
+
+    .footer__cloud--late {
+        left: 72%;
+    }
+
+    .footer__socials a:active {
+        transform: none;
+    }
 }
