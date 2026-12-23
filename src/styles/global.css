@@ -13,12 +13,9 @@
 
     --ink: #111111;
     --ink-soft: #4d4742;
-    --orange-text: #b34700; /* orange that stays readable at small sizes */
     --line: rgba(82, 45, 20, 0.14);
 
     --gradient-orange: linear-gradient(45deg, #f97313 0%, #ffd260 100%);
-    /* the same orange, deep enough to read as text (3:1 or better on white) */
-    --gradient-orange-text: linear-gradient(45deg, #dc5000 0%, #e66200 100%);
     --gradient-ink: linear-gradient(180deg, #111111 0%, #555555 100%);
 
     --font-head: "Poppins", system-ui, sans-serif;
@@ -212,11 +209,11 @@ button {
 }
 
 .orange {
-    background-image: var(--gradient-orange-text);
+    background-image: var(--gradient-orange);
 }
 
 .text-link {
-    color: var(--orange-text);
+    color: var(--brown);
     font-weight: 600;
     text-underline-offset: 0.2em;
     text-decoration-thickness: 1px;
@@ -256,8 +253,8 @@ button {
 }
 
 .btn--primary {
-    background-color: var(--orange);
-    color: #2e1606;
+    background-color: var(--orange-deep);
+    color: #ffffff;
     box-shadow: 0 1px 2px rgba(82, 45, 20, 0.2), 0 6px 16px rgba(249, 115, 19, 0.22);
 }
 
@@ -269,7 +266,7 @@ button {
 
 @media (hover: hover) and (pointer: fine) {
     .btn--primary:hover {
-        background-color: var(--amber);
+        background-color: #f97313;
     }
 
     .btn--secondary:hover {
@@ -343,7 +340,7 @@ li + li > .row-link::after {
     left: 18px;
     width: 12px;
     height: 12px;
-    border: 2px solid var(--orange-text);
+    border: 2px solid var(--orange);
     border-radius: 3px;
     transform: rotate(45deg);
     transition: background-color 200ms ease, transform 260ms var(--ease-out);

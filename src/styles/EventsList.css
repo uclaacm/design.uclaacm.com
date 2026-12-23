@@ -56,7 +56,7 @@
 .event-card__date {
     font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--orange-text);
+    color: var(--brown);
 }
 
 .event-card__title {
@@ -121,8 +121,8 @@
 }
 
 .events-filter__option[aria-pressed="true"] {
-    background: var(--orange);
-    color: #2e1606;
+    background: var(--orange-deep);
+    color: #ffffff;
 }
 
 @media (hover: hover) and (pointer: fine) {

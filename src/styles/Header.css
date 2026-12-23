@@ -54,12 +54,12 @@
 }
 
 .header__link.active {
-    color: var(--orange-text);
+    color: var(--brown);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .header__link:hover {
-        color: var(--orange-text);
+        color: var(--brown);
     }
 }
 

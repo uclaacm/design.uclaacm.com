@@ -29,8 +29,6 @@
 }
 
 .footer__socials img {
-    /* deepens the brand orange so the icons stand out from the sky */
-    filter: brightness(0.68) saturate(1.5);
     transition: transform 200ms var(--ease-out);
 }
 
