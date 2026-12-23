@@ -19,6 +19,7 @@
 }
 
 .join__ways {
+    --row-hover: #ffffff;
     align-self: center;
 }
 

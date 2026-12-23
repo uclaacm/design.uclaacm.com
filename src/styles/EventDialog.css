@@ -8,7 +8,6 @@
     border-radius: var(--radius-m);
     background: #ffffff;
     color: var(--ink);
-    box-shadow: 0 4px 12px rgba(82, 45, 20, 0.12), 0 32px 80px rgba(46, 22, 6, 0.3);
     opacity: 0;
     transform: scale(0.96);
     transition: opacity 150ms ease, transform 150ms var(--ease-out), overlay 150ms allow-discrete, display 150ms allow-discrete;
@@ -105,7 +104,7 @@ html:has(.event-dialog[open]) {
     border: 0;
     border-radius: 50%;
     background: #ffffff;
-    box-shadow: 0 1px 4px rgba(82, 45, 20, 0.2);
+    box-shadow: 0 0 0 1px var(--line);
     transition: transform 160ms var(--ease-out), background-color 200ms ease;
 }
 

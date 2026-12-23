@@ -137,7 +137,8 @@
     }
 
     .photos__arrow:hover:not(:disabled) {
-        background: var(--peach);
+        background: var(--orange-deep);
+        color: #ffffff;
     }
 
     .photos__dot:hover:not([aria-current="true"])::before {

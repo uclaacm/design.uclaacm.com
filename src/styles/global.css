@@ -4,12 +4,13 @@
     --orange-deep: #ff7a00;
     --amber: #ffac30;
     --brown: #522d14;
-    --blue: #1955b3;
-    --select: #3b82f6;
+    /* poster sky blues, the only blues we use */
+    --sky: #49a7e8;
+    --sky-deep: #3490e5;
 
     --cream: #fff4e3;
     --peach: #ffe6d3;
-    --sky: #e6f1ff;
+    --sky-pale: #e4f4fc;
 
     --ink: #111111;
     --ink-soft: #4d4742;
@@ -149,14 +150,14 @@ button {
 }
 
 ::selection {
-    background: #ffd9a3;
+    background: #c5e6f7;
     color: var(--ink);
     -webkit-text-fill-color: var(--ink); /* gradient text is transparent otherwise */
 }
 
 /* Keyboard focus looks like selecting a layer on the canvas. */
 :focus-visible {
-    outline: 2px solid var(--select);
+    outline: 2px solid var(--sky-deep);
     outline-offset: 4px;
 }
 
@@ -245,7 +246,7 @@ button {
     line-height: 1.2;
     text-decoration: none;
     text-align: center;
-    transition: transform 160ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease;
 }
 
 .btn:active {
@@ -255,7 +256,6 @@ button {
 .btn--primary {
     background-color: var(--orange-deep);
     color: #ffffff;
-    box-shadow: 0 1px 2px rgba(82, 45, 20, 0.2), 0 6px 16px rgba(249, 115, 19, 0.22);
 }
 
 .btn--secondary {
@@ -281,8 +281,8 @@ button {
 }
 
 .frame::after {
-    --dot: radial-gradient(circle, var(--select) 3.5px, transparent 4px);
-    --edge: linear-gradient(var(--select), var(--select));
+    --dot: radial-gradient(circle, var(--sky) 3.5px, transparent 4px);
+    --edge: linear-gradient(var(--sky), var(--sky));
     content: "";
     position: absolute;
     inset: -12px;
@@ -352,7 +352,7 @@ li + li > .row-link::after {
 
 @media (hover: hover) and (pointer: fine) {
     .row-link:hover {
-        background-color: var(--peach);
+        background-color: var(--row-hover, var(--cream));
     }
 
     .row-link:hover::before {

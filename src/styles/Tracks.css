@@ -25,15 +25,15 @@
 }
 
 .track--design {
-    --fill: var(--blue);
-    color: #2e1606;
-    background: linear-gradient(200deg, #ffd58a 0%, #ffb055 45%, #fe8d3c 100%);
+    --fill: var(--sky);
+    color: #ffffff;
+    background: linear-gradient(200deg, #ffb055 0%, #fe8d3c 45%, #ff7a00 100%);
 }
 
 .track--dev {
     --fill: var(--amber);
     color: #ffffff;
-    background: linear-gradient(200deg, #2668c4 0%, #1c58b8 45%, #1748a8 100%);
+    background: linear-gradient(200deg, #6ac8ec 0%, #49a7e8 45%, #2a84e4 100%);
 }
 
 /* oversized logomark in the corner */
@@ -46,7 +46,7 @@
     height: 280px;
     border: 3px solid currentColor;
     border-radius: 64px;
-    opacity: 0.14;
+    opacity: 0.35;
     transform: rotate(45deg);
 }
 
@@ -55,6 +55,7 @@
     display: grid;
     gap: 8px;
     max-width: 34ch;
+    font-weight: 600;
     font-size: 1.125rem;
 }
 
@@ -79,7 +80,7 @@
     bottom: 0;
     left: 13px;
     border-left: 2px dashed currentColor;
-    opacity: 0.5;
+    opacity: 0.8;
 }
 
 /* diamond outline, with the fill on top */

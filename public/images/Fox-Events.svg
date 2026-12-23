@@ -121,16 +121,16 @@
 <stop offset="1" stop-color="#82522F"/>
 </linearGradient>
 <linearGradient id="paint16_linear_1313_2153" x1="347.804" y1="219.091" x2="351.661" y2="196.916" gradientUnits="userSpaceOnUse">
-<stop stop-color="#1955B3"/>
-<stop offset="1" stop-color="#002F7A"/>
+<stop stop-color="#49A7E8"/>
+<stop offset="1" stop-color="#2A84E4"/>
 </linearGradient>
 <linearGradient id="paint17_linear_1313_2153" x1="357.06" y1="202.701" x2="358.795" y2="198.266" gradientUnits="userSpaceOnUse">
-<stop stop-color="#1955B3"/>
-<stop offset="1" stop-color="#003281"/>
+<stop stop-color="#49A7E8"/>
+<stop offset="1" stop-color="#2A84E4"/>
 </linearGradient>
 <linearGradient id="paint18_linear_1313_2153" x1="353.975" y1="198.844" x2="351.854" y2="204.243" gradientUnits="userSpaceOnUse">
-<stop stop-color="#073C8D"/>
-<stop offset="1" stop-color="#1955B3"/>
+<stop stop-color="#2A84E4"/>
+<stop offset="1" stop-color="#49A7E8"/>
 </linearGradient>
 <linearGradient id="paint19_linear_1313_2153" x1="5.07606" y1="2.40606" x2="53.2585" y2="71.091" gradientUnits="userSpaceOnUse">
 <stop stop-color="#0D0D0D"/>

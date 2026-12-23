@@ -31,11 +31,11 @@ ui.innerHTML = `
         font: 14px/1.4 "Open Sans", system-ui, sans-serif; color: #111;
     }
     .row { display: flex; gap: 6px; }
-    button { font: 600 14px/1.2 Poppins, system-ui, sans-serif; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; background: #fff; color: #522d14; box-shadow: 0 0 0 1.5px #522d1455, 0 4px 14px #522d1433; cursor: pointer; }
+    button { font: 600 14px/1.2 Poppins, system-ui, sans-serif; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; background: #fff; color: #522d14; box-shadow: 0 0 0 1.5px #522d1455; cursor: pointer; }
     button:hover { background: #fff4e3; }
-    button:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
-    #toggle[aria-pressed="true"] { background: #1955b3; color: #fff; }
-    #note { padding: 10px 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1.5px #522d1433, 0 4px 14px #522d1433; }
+    button:focus-visible { outline: 2px solid #3490e5; outline-offset: 2px; }
+    #toggle[aria-pressed="true"] { background: #ff7a00; color: #fff; }
+    #note { padding: 10px 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1.5px #522d1433; }
     #note:empty, [hidden] { display: none; }
     #choices { display: grid; gap: 6px; }
     #choices button { border-radius: 12px; text-align: left; font: 13px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; }
@@ -51,8 +51,8 @@ ui.innerHTML = `
 
 const style = document.createElement("style")
 style.textContent = `
-    [data-text-hover] { outline: 1.5px dashed #3b82f6 !important; outline-offset: 3px; }
-    [data-text-editing] { outline: 2px solid #3b82f6; outline-offset: 3px; border-radius: 2px; cursor: text; user-select: text; -webkit-user-select: text; caret-color: #1955b3; }
+    [data-text-hover] { outline: 1.5px dashed #3490e5 !important; outline-offset: 3px; }
+    [data-text-editing] { outline: 2px solid #3490e5; outline-offset: 3px; border-radius: 2px; cursor: text; user-select: text; -webkit-user-select: text; caret-color: #3490e5; }
 `
 document.head.append(style)
 document.body.append(host)

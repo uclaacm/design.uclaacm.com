@@ -5,7 +5,7 @@ export function WebsiteArt() {
         <svg viewBox="0 0 560 350" aria-hidden="true">
             <defs>
                 <linearGradient id="web-bg" x1="0" y1="0" x2="1" y2="1">
-                    <stop stopColor="#8fd0ff" /><stop offset="1" stopColor="#2f78d6" />
+                    <stop stopColor="#6ac8ec" /><stop offset="1" stopColor="#3490e5" />
                 </linearGradient>
                 <linearGradient id="web-hero" x1="0" y1="1" x2="1" y2="0">
                     <stop stopColor="#f97313" /><stop offset="1" stopColor="#ffd260" />
@@ -13,15 +13,14 @@ export function WebsiteArt() {
             </defs>
             <rect width="560" height="350" fill="url(#web-bg)" />
             <path d="M0 58h560M0 116h560M0 174h560M0 232h560M0 290h560M70 0v350M140 0v350M210 0v350M280 0v350M350 0v350M420 0v350M490 0v350" stroke="#fff" strokeOpacity=".2" />
-            <rect x="76" y="58" width="420" height="320" rx="16" fill="#123a86" fillOpacity=".25" />
             <rect x="70" y="48" width="420" height="330" rx="16" fill="#fff" />
-            <circle cx="92" cy="68" r="5" fill="#fe8d3c" /><circle cx="108" cy="68" r="5" fill="#ffac30" /><circle cx="124" cy="68" r="5" fill="#1955b3" />
+            <circle cx="92" cy="68" r="5" fill="#fe8d3c" /><circle cx="108" cy="68" r="5" fill="#ffac30" /><circle cx="124" cy="68" r="5" fill="#49a7e8" />
             <rect x="70" y="88" width="420" height="126" fill="url(#web-hero)" />
             <rect x="98" y="114" width="170" height="18" rx="9" fill="#fff" /><rect x="98" y="142" width="120" height="18" rx="9" fill="#fff" />
-            <rect x="98" y="174" width="76" height="22" rx="11" fill="#522d14" />
+            <rect x="98" y="174" width="76" height="22" rx="11" fill="#fff" />
             <rect x="336" y="108" width="126" height="86" rx="10" fill="#fff" />
-            <circle cx="436" cy="131" r="10" fill="#ffac30" /><path d="m346 184 32-42 22 26 14-15 28 31z" fill="#1955b3" />
-            <rect x="98" y="238" width="112" height="76" rx="10" fill="#e6f1ff" /><rect x="224" y="238" width="112" height="76" rx="10" fill="#ffe6d3" /><rect x="350" y="238" width="112" height="76" rx="10" fill="#fff4e3" />
+            <circle cx="436" cy="131" r="10" fill="#ffac30" /><path d="m346 184 32-42 22 26 14-15 28 31z" fill="#49a7e8" />
+            <rect x="98" y="238" width="112" height="76" rx="10" fill="#e4f4fc" /><rect x="224" y="238" width="112" height="76" rx="10" fill="#ffe6d3" /><rect x="350" y="238" width="112" height="76" rx="10" fill="#fff4e3" />
             <rect x="98" y="326" width="80" height="8" rx="4" fill="#d9d9d9" /><rect x="224" y="326" width="92" height="8" rx="4" fill="#d9d9d9" /><rect x="350" y="326" width="70" height="8" rx="4" fill="#d9d9d9" />
         </svg>
     )
@@ -35,7 +34,7 @@ export function AuditArt() {
                     <stop stopColor="#ffd58a" /><stop offset="1" stopColor="#fe8d3c" />
                 </linearGradient>
                 <linearGradient id="audit-card" x1="0" y1="0" x2="0" y2="1">
-                    <stop stopColor="#2f78d6" /><stop offset="1" stopColor="#1748a8" />
+                    <stop stopColor="#5dbcea" /><stop offset="1" stopColor="#2a84e4" />
                 </linearGradient>
             </defs>
             <rect width="560" height="350" fill="url(#audit-bg)" />
@@ -46,7 +45,7 @@ export function AuditArt() {
                 <rect x="110" y="86" width="114" height="66" rx="6" /><path d="m110 86 114 66M224 86l-114 66" />
                 <rect x="110" y="168" width="114" height="26" rx="6" /><rect x="110" y="206" width="114" height="26" rx="6" /><rect x="110" y="244" width="114" height="26" rx="6" /><rect x="110" y="282" width="52" height="40" rx="6" /><rect x="172" y="282" width="52" height="40" rx="6" />
             </g>
-            <circle cx="224" cy="86" r="13" fill="#1955b3" /><circle cx="110" cy="219" r="13" fill="#1955b3" />
+            <circle cx="224" cy="86" r="13" fill="#49a7e8" /><circle cx="110" cy="219" r="13" fill="#49a7e8" />
             <path d="M220 86h8M224 82v8M106 219h8M110 215v8" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
             <path d="M258 172c18-16 34-16 50 0m0 0-3-14m3 14-14 1" fill="none" stroke="#522d14" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
             {/* after */}

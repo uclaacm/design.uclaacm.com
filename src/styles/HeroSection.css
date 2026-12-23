@@ -86,7 +86,7 @@
     position: absolute;
     inset: 9px;
     border-radius: 50%;
-    background: var(--select);
+    background: var(--sky);
     transition: transform 160ms var(--ease-out);
 }
 
@@ -191,7 +191,7 @@
 }
 
 .float[data-selected="true"] {
-    outline: 1.5px solid var(--select);
+    outline: 1.5px solid var(--sky);
     outline-offset: 5px;
 }
 
@@ -222,8 +222,8 @@
     top: 0;
     left: 0;
     z-index: 5;
-    border: 1.5px solid var(--select);
-    background: rgba(59, 130, 246, 0.08);
+    border: 1.5px solid var(--sky);
+    background: rgba(73, 167, 232, 0.1);
     pointer-events: none;
 }
 

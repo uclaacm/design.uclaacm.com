@@ -50,8 +50,8 @@
 }
 
 .portrait--all .portrait__mark {
-    background: linear-gradient(-45deg, #ffc764, #ffd98f);
-    color: var(--brown);
+    background: linear-gradient(-45deg, #ff7a00, #fe8d3c);
+    color: #ffffff;
 }
 
 .portrait--design {
@@ -59,15 +59,15 @@
 }
 
 .portrait--design .portrait__mark {
-    background: linear-gradient(-45deg, #fe8d3c, #ffb055);
+    background: linear-gradient(-45deg, #ff7a00, #fe8d3c);
     color: #ffffff;
 }
 
 .portrait--dev {
-    background: var(--sky);
+    background: var(--sky-pale);
 }
 
 .portrait--dev .portrait__mark {
-    background: linear-gradient(-45deg, #1748a8, #2f78d6);
+    background: linear-gradient(-45deg, #3490e5, #5dbcea);
     color: #ffffff;
 }
