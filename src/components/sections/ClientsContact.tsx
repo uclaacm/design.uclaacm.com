@@ -1,90 +1,71 @@
-import { useState, type FormEvent } from "react"
+import { useState } from "react"
+import type { FormEvent } from "react"
+import { EMAIL } from "../../data/site"
 import "../../styles/ClientsContact.css"
 
-function ClientsContact() {
-    const [submitted, setSubmitted] = useState(false)
+/** There's no backend, so the form writes an email for the visitor to send. */
+function buildMailto(form: FormData): string {
+    const field = (name: string) => String(form.get(name) ?? "").trim()
+    const body = [
+        field("message"),
+        "",
+        field("name"),
+        field("organization"),
+    ].join("\n").trim()
+    return `mailto:${EMAIL}?subject=${encodeURIComponent(field("subject"))}&body=${encodeURIComponent(body)}`
+}
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+function ClientsContact() {
+    const [opened, setOpened] = useState(false)
+
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-        setSubmitted(true)
+        window.location.href = buildMailto(new FormData(e.currentTarget))
+        setOpened(true)
     }
 
     return (
-        <section className="clients-contact-container">
-            <div className="clients-contact-inner">
-                <h2 className="clients-contact-heading">Contact Us</h2>
+        <section className="section section--flush" id="contact">
+            <div className="container">
+                <div className="contact">
+                    <div className="contact__intro">
+                        <h2 className="section-title ink">Tell us about your project</h2>
+                        <p className="lead">
+                            What are you making, who is it for, and when do you need it? A few
+                            sentences is plenty to start.
+                        </p>
+                        <p>
+                            Or write to us at <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                        </p>
+                    </div>
 
-                <form className="clients-contact-form" onSubmit={handleSubmit}>
-                    <div className="clients-contact-grid">
-                        <div className="clients-contact-fields">
-                            <div className="clients-contact-row">
-                                <label className="clients-contact-field">
-                                    <span className="clients-contact-label">First name</span>
-                                    <input
-                                        className="clients-contact-input"
-                                        type="text"
-                                        name="firstName"
-                                        required
-                                    />
-                                </label>
-                                <label className="clients-contact-field">
-                                    <span className="clients-contact-label">Last name</span>
-                                    <input
-                                        className="clients-contact-input"
-                                        type="text"
-                                        name="lastName"
-                                        required
-                                    />
-                                </label>
-                            </div>
-                            <label className="clients-contact-field">
-                                <span className="clients-contact-label">Email</span>
-                                <input
-                                    className="clients-contact-input"
-                                    type="email"
-                                    name="email"
-                                    required
-                                />
-                            </label>
-                            <label className="clients-contact-field">
-                                <span className="clients-contact-label">Organization</span>
-                                <input
-                                    className="clients-contact-input"
-                                    type="text"
-                                    name="organization"
-                                />
-                            </label>
-                            <label className="clients-contact-field">
-                                <span className="clients-contact-label">Subject</span>
-                                <input
-                                    className="clients-contact-input"
-                                    type="text"
-                                    name="subject"
-                                    required
-                                />
-                            </label>
-                        </div>
-
-                        <label className="clients-contact-field clients-contact-message">
-                            <span className="clients-contact-label">Message</span>
-                            <textarea
-                                className="clients-contact-input clients-contact-textarea"
-                                name="message"
-                                required
-                            />
+                    <form className="contact__form" onSubmit={handleSubmit}>
+                        <label className="contact__field">
+                            Name
+                            <input type="text" name="name" autoComplete="name" required />
                         </label>
-                    </div>
-
-                    <div className="clients-contact-actions">
-                        <button
-                            type="submit"
-                            className="clients-contact-submit"
-                            disabled={submitted}
-                        >
-                            {submitted ? "Sent — thanks!" : "Send message"}
-                        </button>
-                    </div>
-                </form>
+                        <label className="contact__field">
+                            Organization (optional)
+                            <input type="text" name="organization" autoComplete="organization" />
+                        </label>
+                        <label className="contact__field contact__field--wide">
+                            Subject
+                            <input type="text" name="subject" required />
+                        </label>
+                        <label className="contact__field contact__field--wide">
+                            Message
+                            <textarea name="message" rows={6} required />
+                        </label>
+                        <div className="contact__field--wide contact__actions">
+                            <button type="submit" className="btn btn--primary">Write the email</button>
+                            <p role="status">
+                                {opened
+                                    ? "Your email app should have a draft ready. Press send there to reach us."
+                                    : "Opens a draft in your email app, ready to send."}
+                            </p>
+                        </div>
+                    </form>
+                </div>
             </div>
         </section>
     )
