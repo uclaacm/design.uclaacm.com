@@ -24,7 +24,7 @@ function AboutHero() {
                     </div>
                 </div>
                 <div className="about-photo">
-                    <img src="/images/photos/group.webp" width="2000" height="776" alt="ACM members gathered on the brick steps of a UCLA building" />
+                    <img src="/images/photos/group.webp" width="2000" height="1307" alt="Fifteen ACM Design members in business attire in front of a carved stone archway at UCLA" />
                 </div>
             </div>
         </section>
