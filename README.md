@@ -27,6 +27,7 @@ Most changes only touch a file in `src/data`:
 | Board, officers, interns, alumni | `members.ts` |
 | Workshop tracks | `tracks.ts` |
 | Resource links | `resources.ts` |
+| Styleguide colors and logo files | `styleguide.ts` |
 | Email, Discord, and social links | `site.ts` |
 
 **Add a headshot:** save a 640 x 800 WebP in `public/images/headshots` and set `photo` on that person in `members.ts`. Until then, the site shows their initials.
@@ -39,4 +40,6 @@ The form on the Clients page emails submissions to `EMAIL` in `src/data/site.ts`
 
 ## Styles
 
-Colors, type, and spacing are CSS variables at the top of `src/styles/global.css`, and follow the [ACM styleguide](https://design.uclaacm.com/).
+**Update the styleguide:** the guidelines are in `src/pages/StyleguidePage.tsx`, and each committee has a page at `/styleguide/<committee>`. Logos and zips are in `public/assets`, at the same URLs as the old styleguide site so existing links keep working. If you replace a logo, update its zip in `public/assets/downloads` too.
+
+Colors, type, and spacing are CSS variables at the top of `src/styles/global.css`, and follow the ACM styleguide at `/styleguide`.

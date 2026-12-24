@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
+import { Link } from "react-router-dom"
 import { AuditArt, WebsiteArt } from "../common/ProjectArt"
-import { LINKS } from "../../data/site"
 import "../../styles/ClientsPastProjects.css"
 
 interface Project {
@@ -8,7 +8,7 @@ interface Project {
     client: string
     body: string
     art: ReactNode
-    link?: { label: string; href: string }
+    link?: { label: string; to: string }
 }
 
 const projects: Project[] = [
@@ -29,7 +29,7 @@ const projects: Project[] = [
         client: "ACM at UCLA",
         body: "Logos, colors, and type for ACM and its committees.",
         art: <img src="/images/New-visual-core.svg" width="445" height="445" loading="lazy" alt="" />,
-        link: { label: "design.uclaacm.com", href: LINKS.styleguide },
+        link: { label: "See the styleguide", to: "/styleguide" },
     },
 ]
 
@@ -46,7 +46,7 @@ function ClientsPastProjects() {
                                 <p className="project__client">{client}</p>
                                 <h3 className="project__title">{title}</h3>
                                 <p className="project__body">{body}</p>
-                                {link && <a className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>}
+                                {link && <Link className="text-link" to={link.to}>{link.label}</Link>}
                             </div>
                         </li>
                     ))}

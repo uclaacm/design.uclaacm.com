@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom"
+import { BrowserRouter, Navigate, Routes, Route, useLocation, useParams } from "react-router-dom"
 import Header from "./components/layout/Header"
 import Footer from "./components/layout/Footer"
 import HomePage from "./pages/HomePage"
@@ -7,13 +7,18 @@ import AboutPage from "./pages/AboutPage"
 import EventsPage from "./pages/EventsPage"
 import ClientsPage from "./pages/ClientsPage"
 import ResourcesPage from "./pages/ResourcesPage"
+import StyleguidePage from "./pages/StyleguidePage"
+import CommitteeStylePage from "./pages/CommitteeStylePage"
 import NotFoundPage from "./pages/NotFoundPage"
+import { committees } from "./data/styleguide"
 
 const PAGE_TITLES: Record<string, string> = {
     "/about": "About",
     "/events": "Events",
     "/clients": "Clients",
     "/resources": "Resources",
+    "/styleguide": "Styleguide",
+    ...Object.fromEntries(committees.map(({ slug, name }) => [`/styleguide/${slug}`, `${name} Styleguide`])),
 }
 
 /** New page: start at the top. Link with a #hash: go to that section. */
@@ -25,7 +30,7 @@ function ScrollManager() {
         else window.scrollTo(0, 0)
     }, [pathname, hash, key])
     useEffect(() => {
-        const page = PAGE_TITLES[pathname]
+        const page = PAGE_TITLES[pathname.replace(/\/$/, "")]
         document.title = page ? `${page} | ACM Design @ UCLA` : "ACM Design @ UCLA"
     }, [pathname])
     return null
@@ -55,6 +60,12 @@ function useSelectableLinks() {
     }, [])
 }
 
+/** The styleguide used to be the whole site, with committees at /committees/:slug. */
+function OldCommitteeLink() {
+    const { slug } = useParams()
+    return <Navigate to={`/styleguide/${slug}`} replace />
+}
+
 /** Keyed by path, so each page fades in. */
 function Pages() {
     const { pathname } = useLocation()
@@ -66,6 +77,11 @@ function Pages() {
                 <Route path="/events" element={<EventsPage />} />
                 <Route path="/clients" element={<ClientsPage />} />
                 <Route path="/resources" element={<ResourcesPage />} />
+                <Route path="/styleguide" element={<StyleguidePage />} />
+                <Route path="/styleguide/:slug" element={<CommitteeStylePage />} />
+                <Route path="/guidelines" element={<Navigate to="/styleguide" replace />} />
+                <Route path="/committees" element={<Navigate to="/styleguide" replace />} />
+                <Route path="/committees/:slug" element={<OldCommitteeLink />} />
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
         </div>

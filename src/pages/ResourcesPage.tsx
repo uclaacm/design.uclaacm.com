@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import { resourceGroups } from "../data/resources"
 import "../styles/ResourcesPage.css"
 
@@ -16,9 +17,13 @@ function ResourcesPage() {
                         <ul>
                             {items.map(({ label, href }) => (
                                 <li key={label}>
-                                    <a className="row-link" href={href} target="_blank" rel="noopener noreferrer">
-                                        {label}
-                                    </a>
+                                    {href.startsWith("/") ? (
+                                        <Link className="row-link" to={href}>{label}</Link>
+                                    ) : (
+                                        <a className="row-link" href={href} target="_blank" rel="noopener noreferrer">
+                                            {label}
+                                        </a>
+                                    )}
                                 </li>
                             ))}
                         </ul>

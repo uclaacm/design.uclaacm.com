@@ -4,7 +4,6 @@ export const LINKS = {
     instagram: "https://www.instagram.com/ucladesign/",
     linktree: "https://linktr.ee/ucladesign",
     internship: "https://members.uclaacm.com/internship",
-    styleguide: "https://design.uclaacm.com/",
     acm: "https://www.uclaacm.com/",
 }
 

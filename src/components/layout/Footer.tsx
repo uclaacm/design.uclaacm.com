@@ -48,6 +48,7 @@ function Footer() {
                     <li><Link to="/about">About</Link></li>
                     <li><Link to="/clients">Clients</Link></li>
                     <li><Link to="/resources">Resources</Link></li>
+                    <li><Link to="/styleguide">Styleguide</Link></li>
                     <li><a href={LINKS.acm}>ACM at UCLA</a></li>
                     <li><MotionToggle /></li>
                 </ul>

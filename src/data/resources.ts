@@ -1,7 +1,6 @@
-import { LINKS } from "./site"
-
 export interface Resource {
     label: string
+    /** Starts with "/" for pages on this site. */
     href: string
 }
 
@@ -32,8 +31,8 @@ export const resourceGroups: ResourceGroup[] = [
     {
         title: "ACM branding",
         items: [
-            { label: "ACM at UCLA styleguide", href: LINKS.styleguide },
-            { label: "ACM Design assets", href: "https://design.uclaacm.com/committees/design/" },
+            { label: "ACM at UCLA styleguide", href: "/styleguide" },
+            { label: "ACM Design assets", href: "/styleguide/design" },
         ],
     },
 ]
