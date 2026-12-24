@@ -3,25 +3,56 @@ import type { FormEvent } from "react"
 import { EMAIL } from "../../data/site"
 import "../../styles/ClientsContact.css"
 
-/** There's no backend, so the form writes an email for the visitor to send. */
-function buildMailto(form: FormData): string {
+/**
+ * There's no backend, so FormSubmit (formsubmit.co) emails each submission to EMAIL.
+ * It sends nothing until someone with access to that inbox confirms the activation
+ * email, which goes out on the first submission.
+ */
+const ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`
+
+type Status = "idle" | "sending" | "sent" | "error"
+
+async function sendMessage(form: FormData): Promise<void> {
     const field = (name: string) => String(form.get(name) ?? "").trim()
-    const body = [
-        field("message"),
-        "",
-        `${field("firstName")} ${field("lastName")}`,
-        field("organization"),
-    ].join("\n").trim()
-    return `mailto:${EMAIL}?subject=${encodeURIComponent(field("subject"))}&body=${encodeURIComponent(body)}`
+    const organization = field("organization")
+
+    const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+            name: `${field("firstName")} ${field("lastName")}`,
+            email: field("email"), // also becomes the Reply-To address
+            ...(organization && { organization }),
+            message: field("message"),
+            _subject: field("subject"),
+            _template: "table",
+            _honey: field("_honey"),
+        }),
+        signal: AbortSignal.timeout(20_000),
+    })
+    // FormSubmit can report a failure in the body of a 200 response
+    const result = await res.json()
+    if (!res.ok || String(result.success) !== "true") {
+        throw new Error(result.message ?? `FormSubmit returned ${res.status}`)
+    }
 }
 
 function ClientsContact() {
-    const [opened, setOpened] = useState(false)
+    const [status, setStatus] = useState<Status>("idle")
 
-    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-        window.location.href = buildMailto(new FormData(e.currentTarget))
-        setOpened(true)
+        if (status === "sending") return
+        const form = e.currentTarget
+        setStatus("sending")
+        try {
+            await sendMessage(new FormData(form))
+            form.reset()
+            setStatus("sent")
+        } catch (error) {
+            console.error("Contact form failed to send:", error)
+            setStatus("error")
+        }
     }
 
     return (
@@ -34,6 +65,8 @@ function ClientsContact() {
                     </div>
 
                     <form className="contact__form" onSubmit={handleSubmit}>
+                        {/* Hidden from people; bots that fill it in get ignored */}
+                        <input type="text" name="_honey" tabIndex={-1} autoComplete="off" hidden />
                         <label className="contact__field">
                             First name
                             <input type="text" name="firstName" autoComplete="given-name" required />
@@ -41,6 +74,10 @@ function ClientsContact() {
                         <label className="contact__field">
                             Last name
                             <input type="text" name="lastName" autoComplete="family-name" required />
+                        </label>
+                        <label className="contact__field contact__field--wide">
+                            Email
+                            <input type="email" name="email" autoComplete="email" required />
                         </label>
                         <label className="contact__field contact__field--wide">
                             Organization (optional)
@@ -55,11 +92,21 @@ function ClientsContact() {
                             <textarea name="message" rows={6} required />
                         </label>
                         <div className="contact__field--wide contact__actions">
-                            <button type="submit" className="btn btn--primary">Send message</button>
+                            <button
+                                type="submit"
+                                className="btn btn--primary"
+                                aria-disabled={status === "sending"}
+                            >
+                                {status === "sending" ? "Sending…" : "Send message"}
+                            </button>
                             <p role="status">
-                                {opened
-                                    ? "Check your email app and press send there."
-                                    : "Opens in your email app."}
+                                {status === "sent" && "Thanks! Your message was sent."}
+                                {status === "error" && (
+                                    <>
+                                        Your message didn't send. Try again, or email{" "}
+                                        <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                                    </>
+                                )}
                             </p>
                         </div>
                     </form>

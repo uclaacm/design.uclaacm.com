@@ -33,4 +33,10 @@ Most changes only touch a file in `src/data`:
 
 **Add an event poster:** save a 4:5 WebP in `public/images/Events` and point the event's `src` at it.
 
+## Contact form
+
+The form on the Clients page emails submissions to `EMAIL` in `src/data/site.ts` through [FormSubmit](https://formsubmit.co), which has no account or API key. The first submission to a new address sends an activation email there instead of the message. Click the link in it to turn the form on, then send a test. Do this again if you change `EMAIL`, and check it after moving the site to a new domain.
+
+## Styles
+
 Colors, type, and spacing are CSS variables at the top of `src/styles/global.css`, and follow the [ACM styleguide](https://design.uclaacm.com/).

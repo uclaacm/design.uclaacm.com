@@ -51,6 +51,11 @@
     gap: 12px 20px;
 }
 
+.contact__actions .btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
 .contact__actions p {
     flex: 1 1 220px;
     font-size: 0.9375rem;
