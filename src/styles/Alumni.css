@@ -30,7 +30,7 @@
 
 @media (hover: hover) and (pointer: fine) {
     .alumni__tab[aria-pressed="false"]:hover {
-        background: #f97313;
+        background: var(--orange-hover);
     }
 }
 

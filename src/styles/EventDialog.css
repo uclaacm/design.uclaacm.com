@@ -105,7 +105,7 @@ html:has(.event-dialog[open]) {
     border-radius: 50%;
     background: #ffffff;
     box-shadow: 0 0 0 1px var(--line);
-    transition: transform 160ms var(--ease-out), background-color 200ms ease;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease;
 }
 
 .event-dialog__close:active {
@@ -121,7 +121,8 @@ html:has(.event-dialog[open]) {
 
 @media (hover: hover) and (pointer: fine) {
     .event-dialog__close:hover {
-        background: var(--cream);
+        background: var(--orange-deep);
+        color: #ffffff;
     }
 }
 

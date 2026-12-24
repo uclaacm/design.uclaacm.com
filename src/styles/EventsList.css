@@ -127,7 +127,11 @@
 
 @media (hover: hover) and (pointer: fine) {
     .events-filter__option[aria-pressed="false"]:hover {
-        background: #ffffff;
+        background: #ffd9b8;
+    }
+
+    .events-filter__option[aria-pressed="true"]:hover {
+        background: var(--orange-hover);
     }
 }
 

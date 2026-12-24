@@ -43,6 +43,7 @@
     font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
     letter-spacing: -0.01em;
     text-decoration: none;
+    transition: color 200ms ease;
 }
 
 .footer__links {
@@ -63,6 +64,7 @@
     display: block;
     padding-block: 10px;
     text-decoration: none;
+    transition: color 200ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -77,6 +79,7 @@
     .footer__motion:hover,
     .footer__email:hover,
     .footer__links a:hover {
+        color: var(--brown);
         text-decoration: underline;
         text-underline-offset: 0.25em;
     }
