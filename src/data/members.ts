@@ -14,15 +14,15 @@ const headshot = (file: string) => `/images/headshots/${file}.webp`
 export const board: Member[] = [
     { name: "Angelina Wu", role: "Co-President", team: "all", photo: headshot("angelina-wu") },
     { name: "Isabelle Chang", role: "Co-President", team: "all" },
-    { name: "Lexi Chua", role: "Design Director", team: "design" },
+    { name: "Lexi Chua", role: "Design Director", team: "design", photo: headshot("lexi-chua") },
     { name: "Matthew Chen", role: "Design Director", team: "design", photo: headshot("matthew-chen") },
-    { name: "Derek Hsu", role: "Dev Director", team: "dev" },
+    { name: "Derek Hsu", role: "Dev Director", team: "dev", photo: headshot("derek-hsu") },
     { name: "Shogo Toiyama", role: "Dev Director", team: "dev", photo: headshot("shogo-toiyama") },
     { name: "Anthony Navarrez", role: "Marketing Director", team: "all" },
-    { name: "Chelsea Lee", role: "Workshops Director", team: "all" },
+    { name: "Chelsea Lee", role: "Workshops Director", team: "all", photo: headshot("chelsea-lee") },
     { name: "Jane Oh", role: "Workshops Director", team: "all" },
     { name: "Kay Kim", role: "Workshops Director", team: "all", photo: headshot("kay-kim") },
-    { name: "Kiana Cheatham", role: "Workshops Director", team: "all" },
+    { name: "Kiana Cheatham", role: "Workshops Director", team: "all", photo: headshot("kiana-cheatham") },
     { name: "Rica Kotani", role: "Workshops Director", team: "all" },
 ]
 
@@ -34,9 +34,10 @@ export const officers: Member[] = [
     { name: "Hillary Nguyen", role: "Officer", team: "all" },
     { name: "Jeslyn Do", role: "Officer", team: "all", photo: headshot("jeslyn-do") },
     { name: "Kaitlyn Wu", role: "Officer", team: "all" },
-    { name: "Katrina Yang", role: "Officer", team: "all" },
+    { name: "Katrina Yang", role: "Officer", team: "all", photo: headshot("katrina-yang") },
     { name: "Nancy Her", role: "Officer", team: "all" },
-    { name: "Patrick Deng", role: "Officer", team: "all" },
+    { name: "Patrick Deng", role: "Officer", team: "all", photo: headshot("patrick-deng") },
+    { name: "Remi Nguyen", role: "Officer", team: "all", photo: headshot("remi-nguyen") },
 ]
 
 export const interns: Member[] = [
