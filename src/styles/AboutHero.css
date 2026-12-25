@@ -1,64 +1,104 @@
-.about-container {
-    max-width: 1440px;
-    padding: 75px 75px 30px 75px;
-    background-color: #ffffff;
+.about-art {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-m);
 }
 
-.about-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
+.about-art img {
+    width: 100%;
+    height: auto;
 }
 
-.about-text {
-    flex: 1;
+/* The fox's cursor. The layer covers the picture, so translating it by a
+   percentage puts the cursor at that point of the screen. */
+.about-art__cursor {
+    position: absolute;
+    inset: 0;
+    animation: about-cursor-move 20s ease-in-out infinite;
 }
 
-.about-title {
-    font-family: 'Poppins', sans-serif;
-    font-size: 48px;
-    font-weight: 600;
+.about-art .about-art__cursor img {
+    width: 1.6%;
+    transform-origin: 0 0;
+    animation: about-cursor-click 20s ease-in-out infinite;
 }
 
-.about-black-gradient {
-    background: linear-gradient(180deg, #000000 0%, #666666 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent; 
+@keyframes about-cursor-move {
+    0% { transform: translate(42%, 35%); }
+    3% { transform: translate(45%, 33%); }
+    6% { transform: translate(77%, 30%); }
+    7% { transform: translate(77%, 30%); }
+    8% { transform: translate(76.8%, 30.3%); }
+    9% { transform: translate(77.2%, 30.1%); }
+    10% { transform: translate(76.9%, 30.4%); }
+    18% { transform: translate(46%, 64%); }
+    19% { transform: translate(45.8%, 64.2%); }
+    24% { transform: translate(46%, 64%); }
+    25% { transform: translate(46.2%, 64.3%); }
+    26% { transform: translate(46.5%, 63.8%); }
+    27% { transform: translate(46.1%, 64.1%); }
+    32% { transform: translate(42%, 31%); }
+    34% { transform: translate(41.8%, 30.5%); }
+    37% { transform: translate(22%, 30%); }
+    38% { transform: translate(22%, 30%); }
+    39% { transform: translate(22.3%, 30.2%); }
+    40% { transform: translate(21.9%, 29.8%); }
+    41% { transform: translate(22.1%, 30.1%); }
+    48% { transform: translate(48%, 64%); }
+    50% { transform: translate(47.7%, 64.3%); }
+    53% { transform: translate(48.2%, 64.1%); }
+    61% { transform: translate(53%, 40%); }
+    63% { transform: translate(53.2%, 39.8%); }
+    66% { transform: translate(52.8%, 40.2%); }
+    72% { transform: translate(41%, 64%); }
+    74% { transform: translate(40.8%, 64.2%); }
+    76% { transform: translate(41%, 64%); }
+    77% { transform: translate(41.2%, 64.3%); }
+    78% { transform: translate(40.9%, 63.9%); }
+    79% { transform: translate(41.1%, 64.1%); }
+    86% { transform: translate(47%, 30%); }
+    88% { transform: translate(47.2%, 29.8%); }
+    93% { transform: translate(43%, 36%); }
+    96% { transform: translate(42.8%, 35.8%); }
+    100% { transform: translate(42%, 35%); }
 }
 
-.about-orange-gradient {
-    background: linear-gradient(33deg, #F87615 44%, #FECE5C 88%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent; 
-}
-
-.about-subtitle {
-    font-family: 'Poppins', sans-serif;
-    font-size: 28px;
-    font-weight: 500;
-    margin: 0;
-}
-
-.about-body {
-    font-family: 'Open Sans', sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    margin: 0;
-}
-
-.about-illustration {
-    width: 548px;
-    height: 413px;
-    border-radius: 20px;
-    background-color: #e7daca;
+@keyframes about-cursor-click {
+    6.2%, 7.8% { transform: none; }
+    7% { transform: scale(0.7); }
+    23.2%, 24.8% { transform: none; }
+    24% { transform: scale(0.7); }
+    37.2%, 38.8% { transform: none; }
+    38% { transform: scale(0.7); }
+    75.2%, 76.8% { transform: none; }
+    76% { transform: scale(0.7); }
 }
 
 .about-photo {
+    margin-top: clamp(40px, 6vw, 80px);
+}
+
+.about-photo img {
     width: 100%;
-    height: 500px;
-    border-radius: 20px;
-    margin-top: 40px;
+    height: auto;
+    min-height: 220px;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+}
+
+.about-motto {
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-art__cursor {
+        transform: translate(42%, 35%);
+        animation: none;
+    }
+
+    .about-art .about-art__cursor img {
+        animation: none;
+    }
 }

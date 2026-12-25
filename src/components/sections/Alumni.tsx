@@ -1,51 +1,32 @@
+import { useState } from "react"
+import { alumni } from "../../data/members"
 import "../../styles/Alumni.css"
-import {useState} from 'react'
 
 function Alumni() {
+    const [year, setYear] = useState(alumni[0].year)
+    const current = alumni.find((a) => a.year === year)!
 
-    const [activeTab, setActiveTab] = useState('2025-26')
-    
-    return(
-        <div className="alumni-container">
-             <h1 className="alumni-title"><span className="alumni-gradient">Alumni</span></h1>
-             
-             <div className="alumni-tabs">
-                <span className={`alumni-tab ${activeTab === '2025-26' ? 'active' : ''}`} onClick={() => setActiveTab('2025-26')}><span>2025-26</span></span>
-                <span className={`alumni-tab ${activeTab === '2024-25' ? 'active' : ''}`} onClick={() => setActiveTab('2024-25')}><span>2024-25</span></span>
-                <span className={`alumni-tab ${activeTab === '2023-24' ? 'active' : ''}`} onClick={() => setActiveTab('2023-24')}><span>2023-24</span></span>
-             </div>
-             
-             <div className="alumni-card">
-                {activeTab === '2025-26' && (
-                    <div className="alumni-columns">
-                        <div className="alumni-column">
-                            <p className="alumni-role">Co-Presidents</p>
-                            <p className="alumni-name">Bethany Kim, Coco Li</p>
-                            <p className="alumni-role">Design Directors</p>
-                            <p className="alumni-name">Ellie Huang, Angelina Wu</p>
-                            <p className="alumni-role">Dev Directors</p>
-                            <p className="alumni-name">Jane Oh, Gokul Nambiar</p>
+    return (
+        <section className="section section--flush">
+            <div className="container">
+                <h2 className="section-title ink">Alumni</h2>
+                <div className="alumni__tabs" role="group" aria-label="Choose a school year">
+                    {alumni.map((a) => (
+                        <button key={a.year} type="button" className="alumni__tab" aria-pressed={a.year === year} onClick={() => setYear(a.year)}>
+                            {a.year.replace("-", "–")}
+                        </button>
+                    ))}
+                </div>
+                <dl className="alumni__card" key={year}>
+                    {current.roles.map(({ role, names }) => (
+                        <div key={role}>
+                            <dt>{role}</dt>
+                            {names.map((name) => <dd key={name}>{name}</dd>)}
                         </div>
-                        <div className="alumni-column">
-                            <p className="alumni-role">Marketing Director</p>
-                            <p className="alumni-name">Isabelle Chang</p>
-                            <p className="alumni-role">Workshops Director</p>
-                            <p className="alumni-name">Sonia Teo</p>
-                            <p className="alumni-role">Officers</p>
-                            <p className="alumni-name">Kaitlyn Wu, Hillary Nguyen, Nancy Her</p>
-                        </div>
-                    </div>
-                )}
-                
-                {activeTab === '2024-25' && (
-                    <div className="alumni-columns"></div>
-                )}
-                
-                {activeTab === '2023-24' && (
-                    <div className="alumni-columns"></div>
-                )}
+                    ))}
+                </dl>
             </div>
-        </div>
+        </section>
     )
 }
 

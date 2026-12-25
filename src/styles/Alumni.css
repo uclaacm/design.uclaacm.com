@@ -1,71 +1,73 @@
-.alumni-container {
-    padding: 60px 80px;
-    background-color: #ffffff;
-}
-
-.alumni-title {
-    font-family: 'Poppins', sans-serif;
-    font-size: 48px;
-    font-weight: 600;
-}
-
-.alumni-gradient {
-    background: linear-gradient(180deg, #000000 0%, #666666 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.alumni-tabs {
+.alumni__tabs {
     display: flex;
-    gap: 0;
-    margin-bottom: 0;
+    margin-top: 32px;
 }
 
-.alumni-tab {
-    font-family: 'Poppins', sans-serif;
-    font-size: 28px;
-    font-weight: 400;
-    padding: 5px 30px;
-    clip-path: polygon(7% 0%, 93% 0%, 100% 100%, 0% 100%); 
-    border-radius: 30px 30px 0 0;
-    cursor: pointer;
-    color: #000000;
-    background: linear-gradient(238deg, rgba(252, 199, 154, 0.50) 32.37%, rgba(254, 141, 60, 0.50) 77.45%), #FCC79A;
+/* folder tabs */
+.alumni__tab {
+    flex: 0 1 180px;
+    min-height: 52px;
+    padding: 10px clamp(8px, 3vw, 32px);
+    border: 0;
+    border-radius: 20px 20px 0 0;
+    background: var(--orange-deep);
+    color: #ffffff;
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: clamp(1rem, 0.85rem + 0.8vw, 1.375rem);
+    white-space: nowrap;
+    transition: background-color 200ms ease;
 }
 
-.alumni-tab.active {
-    background: #FFECCF;
+.alumni__tab + .alumni__tab {
+    margin-left: 4px;
 }
 
-.alumni-card {
-    background-color: #FFECCF;
-    border-radius: 0 8px 8px 8px;
-    padding: 32px;
+.alumni__tab[aria-pressed="true"] {
+    background: #ffeccf;
+    color: var(--brown);
 }
 
-.alumni-columns {
-    display: flex;
-    gap: 20px;
-    width: 100%;
+@media (hover: hover) and (pointer: fine) {
+    .alumni__tab[aria-pressed="false"]:hover {
+        background: var(--orange-hover);
+    }
 }
 
-.alumni-column {
-    flex: 1;
+.alumni__card {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 32px;
+    align-content: start;
+    padding: clamp(28px, 4vw, 48px);
+    border-radius: 0 var(--radius-m) var(--radius-m) var(--radius-m);
+    background: #ffeccf;
 }
 
-.alumni-role {
-    font-family: 'Poppins', sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    color: rgba(0,0,0,0.5);
-    margin: 10px 0 0 0;
+@media (min-width: 900px) {
+    .alumni__card {
+        min-height: 320px;
+    }
 }
 
-.alumni-name {
-    font-family: 'Poppins', sans-serif;
-    font-size: 28px;
-    font-weight: 400;
-    margin: 0 0 10px 0;
+.alumni__card dt {
+    margin-bottom: 6px;
+    color: #7a4a26;
 }
 
+.alumni__card dd {
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+.alumni__card > div {
+    transition: opacity 200ms ease;
+}
+
+@starting-style {
+    .alumni__card > div {
+        opacity: 0;
+    }
+}

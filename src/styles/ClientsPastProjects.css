@@ -1,0 +1,64 @@
+.projects {
+    display: grid;
+    gap: clamp(48px, 7vw, 96px);
+    margin-top: 40px;
+}
+
+.project {
+    display: grid;
+    gap: 24px;
+    align-items: center;
+}
+
+.project__art {
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-m);
+}
+
+.project__art > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project__text {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+}
+
+.project__client {
+    font-weight: 600;
+    color: var(--brown);
+}
+
+.project__title {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+}
+
+.project__body {
+    max-width: 48ch;
+    color: var(--ink-soft);
+}
+
+@media (min-width: 800px) {
+    .project {
+        grid-template-columns: 1.35fr 1fr;
+        gap: clamp(40px, 6vw, 80px);
+    }
+
+    .project:nth-child(even) {
+        grid-template-columns: 1fr 1.35fr;
+    }
+
+    .project:nth-child(even) .frame {
+        order: 1;
+    }
+}
+
+.clients-art {
+    max-width: 480px;
+    height: auto;
+    border-radius: var(--radius-m);
+}

@@ -1,18 +1,456 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;500;600&family=Inter&display=swap');
+/* Tokens follow the ACM Design styleguide: /styleguide/design */
+:root {
+    --orange: #fe8d3c;
+    --orange-deep: #ff7a00;
+    --orange-hover: #db5f00;
+    --amber: #ffac30;
+    --brown: #522d14;
+    /* poster sky blues, the only blues we use */
+    --sky: #49a7e8;
+    --sky-deep: #3490e5;
+
+    --cream: #fff4e3;
+    --peach: #ffe6d3;
+    --sky-pale: #e4f4fc;
+
+    --ink: #111111;
+    --ink-soft: #4d4742;
+    --line: rgba(82, 45, 20, 0.14);
+
+    --gradient-orange: linear-gradient(45deg, #f97313 0%, #ffd260 100%);
+    --gradient-ink: linear-gradient(180deg, #111111 0%, #555555 100%);
+
+    --font-head: "Poppins", system-ui, sans-serif;
+    --font-body: "Open Sans", system-ui, sans-serif;
+
+    --radius-s: 12px;
+    --radius-m: 20px;
+    --radius-l: 32px;
+
+    --gutter: clamp(20px, 5vw, 72px);
+    --section: clamp(72px, 10vw, 136px);
+    --header-h: 68px;
+
+    --ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+    --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 24px);
+}
 
 body {
-    background-color: rgb(216, 216, 216);
-    padding-top: 64px;
-    cursor: url('/images/user-cursor.svg') 7 5, auto;
+    margin: 0;
+    padding-top: var(--header-h);
+    background: #ffffff;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
 }
 
-.officer-grid {
+@media (hover: hover) and (pointer: fine) {
+    body {
+        --cursor-text: url("/images/cursors/text.svg") 16 16, text;
+        --cursor-pointer: url("/images/cursors/pointer.svg") 12 3, pointer;
+        --cursor-grab: url("/images/cursors/grab.svg") 16 16, grab;
+        --cursor-grabbing: url("/images/cursors/grabbing.svg") 16 16, grabbing;
+        --cursor-nwse: url("/images/cursors/nwse.svg") 16 16, nwse-resize;
+        --cursor-nesw: url("/images/cursors/nesw.svg") 16 16, nesw-resize;
+        cursor: url("/images/user-cursor.svg") 7 5, auto;
+    }
+
+    h1, h2, h3, h4, p, dt, dd, figcaption, input, textarea {
+        cursor: var(--cursor-text);
+    }
+
+    a, a *, button, button *, label {
+        cursor: var(--cursor-pointer);
+    }
+
+    button:disabled, button:disabled * {
+        cursor: inherit;
+    }
+}
+
+#root {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    row-gap: 24px;
+    flex-direction: column;
+    min-height: calc(100svh - var(--header-h));
 }
 
-#MeetOurBoard, #MeetOurOfficers, #Alumni {
-    margin-top: 120px;
+main {
+    flex: 1;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+    margin: 0;
+    padding: 0;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+/* Every bit of text can be highlighted, links and buttons included.
+   App.tsx stops a drag that selected something from also following the link. */
+a,
+button {
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-user-drag: none;
+}
+
+::selection {
+    background: #c5e6f7;
+    color: var(--ink);
+    -webkit-text-fill-color: var(--ink); /* gradient text is transparent otherwise */
+}
+
+/* Keyboard focus looks like selecting a layer on the canvas. */
+:focus-visible {
+    outline: 2px solid var(--sky-deep);
+    outline-offset: 4px;
+}
+
+/* ── Layout ── */
+
+.container {
+    width: min(1200px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: var(--section);
+}
+
+.section--flush {
+    padding-top: 0;
+}
+
+/* ── Type ── */
+
+.page-title {
+    font-size: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+.section-title {
+    font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+}
+
+.lead {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    color: var(--ink-soft);
+    max-width: 58ch;
+}
+
+.ink,
+.orange {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* room for descenders, which background-clip would cut off */
+    padding-bottom: 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.ink {
+    background-image: var(--gradient-ink);
+}
+
+.orange {
+    background-image: var(--gradient-orange);
+}
+
+.text-link {
+    color: var(--brown);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition: color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .text-link:hover {
+        color: #b34e00;
+        text-decoration-thickness: 2px;
+    }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ── Buttons ── */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 26px;
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    text-align: center;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn--primary {
+    background-color: var(--orange-deep);
+    color: #ffffff;
+}
+
+.btn--secondary {
+    background-color: #ffffff;
+    color: var(--brown);
+    box-shadow: inset 0 0 0 1.5px rgba(82, 45, 20, 0.28);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn--primary:hover {
+        background-color: var(--orange-hover);
+    }
+
+    .btn--secondary:hover {
+        background-color: var(--peach);
+        box-shadow: inset 0 0 0 1.5px var(--orange-deep);
+    }
+}
+
+/* ── Selection frame: hover anything on the canvas and it gets handles ── */
+
+.frame {
+    position: relative;
+}
+
+.frame::after {
+    --dot: radial-gradient(circle, var(--sky) 3.5px, transparent 4px);
+    --edge: linear-gradient(var(--sky), var(--sky));
+    content: "";
+    position: absolute;
+    inset: -12px;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.98);
+    background:
+        var(--dot) 0 0 / 9px 9px,
+        var(--dot) 100% 0 / 9px 9px,
+        var(--dot) 0 100% / 9px 9px,
+        var(--dot) 100% 100% / 9px 9px,
+        var(--edge) 50% 4px / calc(100% - 9px) 1.5px,
+        var(--edge) 50% calc(100% - 4px) / calc(100% - 9px) 1.5px,
+        var(--edge) 4px 50% / 1.5px calc(100% - 9px),
+        var(--edge) calc(100% - 4px) 50% / 1.5px calc(100% - 9px);
+    background-repeat: no-repeat;
+    transition: opacity 120ms ease, transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .frame:hover::after,
+    a:hover > .frame::after,
+    button:hover > .frame::after {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ── Big link rows ── */
+
+.row-link {
+    position: relative;
+    display: block;
+    padding: 18px 20px 18px 48px;
+    border-radius: var(--radius-s);
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color 200ms ease;
+}
+
+li + li > .row-link::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    border-top: 1px solid var(--line);
+}
+
+.row-link::before {
+    content: "";
+    position: absolute;
+    top: 26px;
+    left: 18px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--orange);
+    border-radius: 3px;
+    transform: rotate(45deg);
+    transition: background-color 200ms ease, transform 260ms var(--ease-out);
+}
+
+.row-link:active::before {
+    transform: rotate(135deg) scale(0.85);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .row-link:hover {
+        background-color: var(--row-hover, var(--cream));
+    }
+
+    .row-link:hover::before {
+        background-color: var(--orange);
+        transform: rotate(135deg);
+    }
+}
+
+/* ── Pages and pictures arriving ── */
+
+.page {
+    transition: opacity 200ms ease;
+}
+
+@starting-style {
+    .page {
+        opacity: 0;
+    }
+}
+
+/* Tied to scroll position, so nothing is ever hidden waiting for a script. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .rise {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 60%;
+        }
+    }
+
+    @keyframes rise {
+        from { transform: translateY(28px); }
+    }
+}
+
+/* The footer's "Pause animations" button stops everything that loops. */
+[data-motion="paused"] :is(.float__bob, .whatis__z, .footer__cloud, .about-art__cursor, .about-art__cursor img) {
+    animation-play-state: paused;
+}
+
+/* ── Page intro shared by the inner pages ── */
+
+.intro {
+    padding-block: clamp(40px, 6vw, 88px) var(--section);
+}
+
+.intro__grid {
+    display: grid;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+}
+
+.intro__text {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+}
+
+.intro__art {
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+@media (min-width: 860px) {
+    .intro__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: background-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .btn:active {
+        transform: none;
+    }
+
+    .frame::after {
+        transform: none;
+        transition: opacity 120ms ease;
+    }
+
+    .row-link::before,
+    .row-link:hover::before,
+    .row-link:active::before {
+        transform: rotate(45deg);
+        transition: background-color 200ms ease;
+    }
 }

@@ -1,0 +1,181 @@
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 44px 32px;
+    margin-top: 36px;
+    transition: opacity 200ms ease;
+}
+
+@starting-style {
+    .events-grid {
+        opacity: 0;
+    }
+}
+
+.event-card {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+}
+
+.event-card__open {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+}
+
+.event-card .frame {
+    display: block;
+}
+
+.event-card__poster {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-s);
+    box-shadow: 0 0 0 1px var(--line);
+    transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .event-card__open:hover .event-card__poster {
+        transform: scale(1.015);
+    }
+}
+
+.event-card__open:active .event-card__poster {
+    transform: scale(0.985);
+}
+
+.event-card__text {
+    display: grid;
+    gap: 4px;
+}
+
+.event-card__date {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--brown);
+}
+
+.event-card__title {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.event-card__summary {
+    color: var(--ink-soft);
+    line-height: 1.55;
+}
+
+/* Two posters side by side on phones; the summary lives in the dialog. */
+@media (max-width: 600px) {
+    .events-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 16px;
+    }
+
+    .event-card {
+        gap: 12px;
+    }
+
+    .event-card__title {
+        font-size: 1.0625rem;
+    }
+
+    .event-card__summary {
+        display: none;
+    }
+}
+
+.events-past__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+}
+
+.events-filter {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--cream);
+}
+
+.events-filter__option {
+    min-height: 44px;
+    padding: 6px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--brown);
+    font-family: var(--font-head);
+    font-weight: 500;
+    transition: background-color 200ms ease;
+}
+
+.events-filter__option[aria-pressed="true"] {
+    background: var(--orange-deep);
+    color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .events-filter__option[aria-pressed="false"]:hover {
+        background: #ffd9b8;
+    }
+
+    .events-filter__option[aria-pressed="true"]:hover {
+        background: var(--orange-hover);
+    }
+}
+
+.events-empty {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+    margin-top: 32px;
+    padding: clamp(28px, 5vw, 56px);
+    border-radius: var(--radius-l);
+    background: var(--cream);
+}
+
+.events-empty img {
+    width: min(100%, 360px);
+    height: auto;
+    margin-inline: auto;
+}
+
+.events-empty__text {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+}
+
+.events-empty__text p {
+    max-width: 48ch;
+    color: var(--ink-soft);
+}
+
+.events-empty__text .btn {
+    margin-top: 10px;
+}
+
+@media (min-width: 800px) {
+    .events-empty {
+        grid-template-columns: 1fr 1.3fr;
+        gap: 56px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-card__open:hover .event-card__poster,
+    .event-card__open:active .event-card__poster {
+        transform: none;
+    }
+}

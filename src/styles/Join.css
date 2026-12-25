@@ -1,0 +1,40 @@
+.join {
+    display: grid;
+    gap: 32px;
+    padding: clamp(28px, 5vw, 64px);
+    border-radius: var(--radius-l);
+    background: var(--cream);
+}
+
+.join__intro {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.join__fox {
+    display: none;
+    width: min(80%, 400px);
+    height: auto;
+}
+
+.join__ways {
+    --row-hover: #ffffff;
+    align-self: center;
+}
+
+@media (min-width: 860px) {
+    .join {
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+    }
+
+    .join__intro {
+        grid-template-rows: auto 1fr;
+    }
+
+    .join__fox {
+        display: block;
+        align-self: end;
+    }
+}

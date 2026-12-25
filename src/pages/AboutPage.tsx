@@ -1,17 +1,15 @@
-import MeetOurBoard from "../components/sections/MeetOurBoard";
-import MeetOurOfficers from "../components/sections/MeetOurOfficers";
-import Alumni from "../components/sections/Alumni";
-import AboutHero from "../components/sections/AboutHero";
+import AboutHero from "../components/sections/AboutHero"
+import Members from "../components/sections/Members"
+import Alumni from "../components/sections/Alumni"
 
 function AboutPage() {
-  return (
-    <>
-      <AboutHero />
-      <MeetOurBoard />
-      <MeetOurOfficers />
-      <Alumni />
-    </>
-  );
+    return (
+        <>
+            <AboutHero />
+            <Members />
+            <Alumni />
+        </>
+    )
 }
 
-export default AboutPage;
+export default AboutPage
