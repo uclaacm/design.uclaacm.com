@@ -36,7 +36,7 @@ Most changes only touch a file in `src/data`:
 
 ## Contact form
 
-The form on the Clients page emails submissions to `EMAIL` in `src/data/site.ts` through [FormSubmit](https://formsubmit.co), which has no account or API key. The first submission to a new address sends an activation email there instead of the message. Click the link in it to turn the form on, then send a test. Do this again if you change `EMAIL`, and check it after moving the site to a new domain.
+The form on the Clients page emails submissions to `EMAIL` in `src/data/site.ts` through [FormSubmit](https://formsubmit.co), which has no account or API key. The first submission from a site address sends an activation email to that inbox instead of the message. Click **Activate Form** in it, then send a test. Activating it on localhost may not cover the live site, so send a test there after deploying, and again if you change `EMAIL` or the domain.
 
 ## Styles
 

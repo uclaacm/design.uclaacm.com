@@ -5,8 +5,8 @@ import "../../styles/ClientsContact.css"
 
 /**
  * There's no backend, so FormSubmit (formsubmit.co) emails each submission to EMAIL.
- * It sends nothing until someone with access to that inbox confirms the activation
- * email, which goes out on the first submission.
+ * Each site address needs activating once: the first submission from it sends an
+ * activation email to that inbox instead of the message.
  */
 const ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`
 
@@ -28,7 +28,8 @@ async function sendMessage(form: FormData): Promise<void> {
             _template: "table",
             _honey: field("_honey"),
         }),
-        signal: AbortSignal.timeout(20_000),
+        // FormSubmit can take over 20 seconds to reply to a message it did receive
+        signal: AbortSignal.timeout(60_000),
     })
     // FormSubmit can report a failure in the body of a 200 response
     const result = await res.json()
