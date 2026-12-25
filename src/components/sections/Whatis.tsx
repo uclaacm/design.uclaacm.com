@@ -45,9 +45,7 @@ function Whatis() {
                             <span className="ink">What is</span> <span className="orange">ACM Design?</span>
                         </h2>
                         <p className="lead">
-                            Our mission is to design, manage, and support the visual identity of ACM at
-                            UCLA. We create the club's branding, event banners, and more elements,
-                            while also doing workshops to teach UI/UX to the UCLA community.
+                            Our mission is to make design education more accessible. We design, manage, and support the visual identity of ACM at UCLA, while also doing workshops to teach UI/UX to the UCLA community.
                         </p>
                     </div>
                     <div className="whatis__fox">
