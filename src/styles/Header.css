@@ -41,6 +41,20 @@
     height: 34px;
 }
 
+/* the styleguide's name, next to the logo */
+.header__section {
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 1.5px solid var(--line);
+    font-family: var(--font-head);
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+.header__home {
+    text-decoration: none;
+}
+
 .header__list {
     display: flex;
 }
@@ -71,7 +85,7 @@
     }
 }
 
-@media (min-width: 860px) {
+@media (min-width: 980px) {
     .header__toggle,
     .header__scrim {
         display: none;
@@ -115,7 +129,7 @@
     }
 }
 
-@media (max-width: 859px) {
+@media (max-width: 979px) {
     .header__toggle {
         position: relative;
         width: 48px;
@@ -221,7 +235,7 @@
     }
 }
 
-@media (max-width: 859px) and (hover: hover) and (pointer: fine) {
+@media (max-width: 979px) and (hover: hover) and (pointer: fine) {
     .header__toggle:hover {
         background: var(--peach);
     }

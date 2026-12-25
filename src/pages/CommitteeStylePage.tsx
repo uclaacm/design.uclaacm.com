@@ -6,9 +6,12 @@ import "../styles/Styleguide.css"
 
 function CommitteeStylePage() {
     const { slug } = useParams()
-    const committee = committees.find((c) => c.slug === slug)
-    if (!committee) return <NotFoundPage />
+    const index = committees.findIndex((c) => c.slug === slug)
+    if (index < 0) return <NotFoundPage />
 
+    const committee = committees[index]
+    const previous = committees.at(index - 1)!
+    const next = committees[(index + 1) % committees.length]
     const { name, tagline, primary, secondary, accent, gradient } = committee
     const patterns = motifs(committee.slug)
 
@@ -16,7 +19,7 @@ function CommitteeStylePage() {
         <>
             <section className="intro guide__intro">
                 <div className="container intro__text">
-                    <Link className="text-link" to="/styleguide">Styleguide</Link>
+                    <Link className="text-link guide__small-nav" to="/styleguide">Styleguide</Link>
                     <h1 className="page-title ink">{committee.slug === "acm" ? "ACM at UCLA" : `ACM ${name}`}</h1>
                     {tagline && <p className="lead">{tagline}</p>}
                     <a className="btn btn--primary" href={`/assets/downloads/${committee.slug}-assets.zip`} download>
@@ -60,13 +63,13 @@ function CommitteeStylePage() {
                     </section>
                 )}
 
-                <nav className="guide__section" aria-label="Committees">
-                    <h2 className="section-title">More committees</h2>
-                    <ul className="guide__jump">
-                        {committees.filter((c) => c !== committee).map((c) => (
-                            <li key={c.slug}><Link className="btn btn--secondary" to={`/styleguide/${c.slug}`}>{c.name}</Link></li>
-                        ))}
-                    </ul>
+                <nav className="guide__pager" aria-label="More committees">
+                    <Link className="btn btn--secondary" to={`/styleguide/${previous.slug}`}>
+                        <span aria-hidden="true">←</span><span className="visually-hidden">Previous: </span>{previous.name}
+                    </Link>
+                    <Link className="btn btn--secondary" to={`/styleguide/${next.slug}`}>
+                        <span className="visually-hidden">Next: </span>{next.name}<span aria-hidden="true">→</span>
+                    </Link>
                 </nav>
             </div>
         </>

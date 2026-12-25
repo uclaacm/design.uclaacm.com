@@ -1,20 +1,10 @@
 import { Link } from "react-router-dom"
 import { AssetTile, Swatch } from "../components/common/BrandAssets"
 import { EMAIL } from "../data/site"
-import { committees } from "../data/styleguide"
+import { committees, guideSections } from "../data/styleguide"
 import "../styles/Styleguide.css"
 
 const art = (file: string) => `/assets/partials/${file}`
-
-const sections = [
-    ["assets", "Assets"],
-    ["logomarks", "Logomarks"],
-    ["wordmarks", "Wordmarks"],
-    ["compliance", "Compliance"],
-    ["colors", "Colors"],
-    ["typography", "Typography"],
-    ["art", "Art"],
-]
 
 interface Example {
     ok: boolean
@@ -154,9 +144,9 @@ function StyleguidePage() {
                     <p className="lead">
                         Here you can find information about our branding alongside a collection of resources and assets.
                     </p>
-                    <nav aria-label="Styleguide sections">
+                    <nav className="guide__small-nav" aria-label="Sections">
                         <ul className="guide__jump">
-                            {sections.map(([id, label]) => (
+                            {guideSections.map(({ id, label }) => (
                                 <li key={id}><Link className="btn btn--secondary" to={`#${id}`}>{label}</Link></li>
                             ))}
                         </ul>

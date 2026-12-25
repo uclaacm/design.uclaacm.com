@@ -48,6 +48,12 @@
     padding-inline: 20px;
 }
 
+.guide__pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
 /* ── Committee picker ── */
 
 .guide__committees {
@@ -333,13 +339,23 @@
     white-space: nowrap;
 }
 
-@media (min-width: 640px) {
+@container (min-width: 560px) {
     .guide__pair {
         grid-template-columns: 1fr 1fr;
     }
 }
 
-@media (min-width: 800px) {
+@container (min-width: 680px) {
+    .guide__assets {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 32px 20px;
+    }
+
+    .guide__assets .asset__preview {
+        height: 144px;
+        padding: 20px;
+    }
+
     .guide__committees,
     .guide__colors {
         grid-template-columns: repeat(3, 1fr);

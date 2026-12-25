@@ -92,6 +92,17 @@ export const committees: Committee[] = [
     },
 ]
 
+/** Sections of the guidelines page, in order. */
+export const guideSections = [
+    { id: "assets", label: "Assets" },
+    { id: "logomarks", label: "Logomarks" },
+    { id: "wordmarks", label: "Wordmarks" },
+    { id: "compliance", label: "Compliance" },
+    { id: "colors", label: "Colors" },
+    { id: "typography", label: "Typography" },
+    { id: "art", label: "Art" },
+]
+
 export interface BrandFile {
     label: string
     src: string

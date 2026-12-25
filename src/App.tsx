@@ -1,7 +1,8 @@
 import { useEffect } from "react"
-import { BrowserRouter, Navigate, Routes, Route, useLocation, useParams } from "react-router-dom"
+import { BrowserRouter, Navigate, Outlet, Routes, Route, useLocation, useParams } from "react-router-dom"
 import Header from "./components/layout/Header"
 import Footer from "./components/layout/Footer"
+import StyleguideLayout from "./components/layout/StyleguideLayout"
 import HomePage from "./pages/HomePage"
 import AboutPage from "./pages/AboutPage"
 import EventsPage from "./pages/EventsPage"
@@ -10,16 +11,7 @@ import ResourcesPage from "./pages/ResourcesPage"
 import StyleguidePage from "./pages/StyleguidePage"
 import CommitteeStylePage from "./pages/CommitteeStylePage"
 import NotFoundPage from "./pages/NotFoundPage"
-import { committees } from "./data/styleguide"
-
-const PAGE_TITLES: Record<string, string> = {
-    "/about": "About",
-    "/events": "Events",
-    "/clients": "Clients",
-    "/resources": "Resources",
-    "/styleguide": "Styleguide",
-    ...Object.fromEntries(committees.map(({ slug, name }) => [`/styleguide/${slug}`, `${name} Styleguide`])),
-}
+import { PAGE_TITLES } from "./data/pages"
 
 /** New page: start at the top. Link with a #hash: go to that section. */
 function ScrollManager() {
@@ -30,8 +22,7 @@ function ScrollManager() {
         else window.scrollTo(0, 0)
     }, [pathname, hash, key])
     useEffect(() => {
-        const page = PAGE_TITLES[pathname.replace(/\/$/, "")]
-        document.title = page ? `${page} | ACM Design @ UCLA` : "ACM Design @ UCLA"
+        document.title = PAGE_TITLES[pathname.replace(/(.)\/$/, "$1")] ?? "ACM Design @ UCLA"
     }, [pathname])
     return null
 }
@@ -66,25 +57,17 @@ function OldCommitteeLink() {
     return <Navigate to={`/styleguide/${slug}`} replace />
 }
 
-/** Keyed by path, so each page fades in. */
-function Pages() {
+/** The main site's header and footer. The page is keyed by path, so each one fades in. */
+function SiteLayout() {
     const { pathname } = useLocation()
     return (
-        <div className="page" key={pathname}>
-            <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/events" element={<EventsPage />} />
-                <Route path="/clients" element={<ClientsPage />} />
-                <Route path="/resources" element={<ResourcesPage />} />
-                <Route path="/styleguide" element={<StyleguidePage />} />
-                <Route path="/styleguide/:slug" element={<CommitteeStylePage />} />
-                <Route path="/guidelines" element={<Navigate to="/styleguide" replace />} />
-                <Route path="/committees" element={<Navigate to="/styleguide" replace />} />
-                <Route path="/committees/:slug" element={<OldCommitteeLink />} />
-                <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-        </div>
+        <>
+            <Header />
+            <main id="main">
+                <div className="page" key={pathname}><Outlet /></div>
+            </main>
+            <Footer />
+        </>
     )
 }
 
@@ -93,11 +76,23 @@ function App() {
     return (
         <BrowserRouter>
             <ScrollManager />
-            <Header />
-            <main id="main">
-                <Pages />
-            </main>
-            <Footer />
+            <Routes>
+                <Route element={<SiteLayout />}>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="/events" element={<EventsPage />} />
+                    <Route path="/clients" element={<ClientsPage />} />
+                    <Route path="/resources" element={<ResourcesPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                </Route>
+                <Route path="/styleguide" element={<StyleguideLayout />}>
+                    <Route index element={<StyleguidePage />} />
+                    <Route path=":slug" element={<CommitteeStylePage />} />
+                </Route>
+                <Route path="/guidelines" element={<Navigate to="/styleguide" replace />} />
+                <Route path="/committees" element={<Navigate to="/styleguide" replace />} />
+                <Route path="/committees/:slug" element={<OldCommitteeLink />} />
+            </Routes>
         </BrowserRouter>
     )
 }
