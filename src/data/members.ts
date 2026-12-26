@@ -13,12 +13,12 @@ const headshot = (file: string) => `/images/headshots/${file}.webp`
 
 export const board: Member[] = [
     { name: "Angelina Wu", role: "Co-President", team: "all", photo: headshot("angelina-wu") },
-    { name: "Isabelle Chang", role: "Co-President", team: "all" },
+    { name: "Isabelle Chang", role: "Co-President", team: "all", photo: headshot("isabelle-chang") },
     { name: "Lexi Chua", role: "Design Director", team: "design", photo: headshot("lexi-chua") },
     { name: "Matthew Chen", role: "Design Director", team: "design", photo: headshot("matthew-chen") },
     { name: "Derek Hsu", role: "Dev Director", team: "dev", photo: headshot("derek-hsu") },
     { name: "Shogo Toiyama", role: "Dev Director", team: "dev", photo: headshot("shogo-toiyama") },
-    { name: "Anthony Navarrez", role: "Marketing Director", team: "all" },
+    { name: "Anthony Navarrez", role: "Marketing Director", team: "all", photo: headshot("anthony-navarrez") },
     { name: "Chelsea Lee", role: "Workshops Director", team: "all", photo: headshot("chelsea-lee") },
     { name: "Jane Oh", role: "Workshops Director", team: "all" },
     { name: "Kay Kim", role: "Workshops Director", team: "all", photo: headshot("kay-kim") },
@@ -27,15 +27,15 @@ export const board: Member[] = [
 ]
 
 export const officers: Member[] = [
-    { name: "Bethany Kim", role: "Senior Advisor", team: "all" },
+    { name: "Bethany Kim", role: "Senior Advisor", team: "all", photo: headshot("bethany-kim") },
     { name: "Abby Cromwell", role: "Officer", team: "all" },
     { name: "Ellie Huang", role: "Officer", team: "all" },
-    { name: "Gokul Nambiar", role: "Officer", team: "all" },
-    { name: "Hillary Nguyen", role: "Officer", team: "all" },
+    { name: "Gokul Nambiar", role: "Officer", team: "all", photo: headshot("gokul-nambiar") },
+    { name: "Hillary Nguyen", role: "Officer", team: "all", photo: headshot("hillary-nguyen") },
     { name: "Jeslyn Do", role: "Officer", team: "all", photo: headshot("jeslyn-do") },
-    { name: "Kaitlyn Wu", role: "Officer", team: "all" },
+    { name: "Kaitlyn Wu", role: "Officer", team: "all", photo: headshot("kaitlyn-wu") },
     { name: "Katrina Yang", role: "Officer", team: "all", photo: headshot("katrina-yang") },
-    { name: "Nancy Her", role: "Officer", team: "all" },
+    { name: "Nancy Her", role: "Officer", team: "all", photo: headshot("nancy-her") },
     { name: "Patrick Deng", role: "Officer", team: "all", photo: headshot("patrick-deng") },
     { name: "Remi Nguyen", role: "Officer", team: "all", photo: headshot("remi-nguyen") },
 ]
