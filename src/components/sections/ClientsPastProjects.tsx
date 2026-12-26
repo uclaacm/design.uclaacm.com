@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
-import { AuditArt, WebsiteArt } from "../common/ProjectArt"
 import "../../styles/ClientsPastProjects.css"
 
 interface Project {
@@ -16,13 +15,13 @@ const projects: Project[] = [
         title: "Website Redesign and Development",
         client: "USAC Academic Affairs Commission (AAC)",
         body: "A complete redesign and development of the USAC AAC website, including a new layout, color scheme, and overall user experience.",
-        art: <WebsiteArt />,
+        art: <img src="/images/projects/aac-website.webp" width="1549" height="1113" loading="lazy" alt="AAC website showing its internship page" />,
     },
     {
         title: "UX Audit & Redesign",
         client: "Workup",
         body: "A comprehensive UX audit and redesign of the Workup platform, improving user experience and engagement.",
-        art: <AuditArt />,
+        art: <img src="/images/projects/workup-audit.webp" width="1549" height="1113" loading="lazy" alt="Workup dashboard showing a weekly calendar of AI interviews" />,
     },
     {
         title: "Styleguide",
