@@ -29,7 +29,7 @@ export const TYPE_LABELS: Record<EventType, string> = {
 }
 
 /** Today in Los Angeles as YYYY-MM-DD, so an event stays current all day. */
-const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" })
+export const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" })
 
 export const isPast = (e: Event): boolean => (e.endDate ?? e.date) < today()
 

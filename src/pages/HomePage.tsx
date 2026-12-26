@@ -1,6 +1,6 @@
 import HeroSection from "../components/sections/HeroSection"
 import Whatis from "../components/sections/Whatis"
-import Tracks from "../components/sections/Tracks"
+import ProjectsTrack from "../components/sections/ProjectsTrack"
 import ClubLife from "../components/sections/ClubLife"
 import Join from "../components/sections/Join"
 
@@ -9,7 +9,7 @@ function HomePage() {
         <>
             <HeroSection />
             <Whatis />
-            <Tracks />
+            <ProjectsTrack />
             <ClubLife />
             <Join />
         </>

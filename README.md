@@ -41,7 +41,7 @@ Most changes only touch a file in `src/data`:
 | --- | --- |
 | Events | `events.ts`. Events move from "Coming up" to "Past events" on their own once the date passes. |
 | Board, officers, interns, alumni | `members.ts` |
-| Workshop tracks | `tracks.ts` |
+| Projects Track on the homepage | `projectsTrack.ts`. The "Starting Week 1" banner hides itself once the start date passes. |
 | Resource links | `resources.ts` |
 | Styleguide colors and logo files | `styleguide.ts` |
 | Email, Discord, and social links | `site.ts` |
