@@ -67,7 +67,7 @@
 .hero__box {
     position: absolute;
     inset: 0;
-    border: 2px solid var(--orange);
+    border: 1.5px solid var(--sky);
     pointer-events: none;
 }
 
@@ -84,7 +84,7 @@
 .hero__handle::before {
     content: "";
     position: absolute;
-    inset: 9px;
+    inset: 10.5px; /* a 7px dot, like .frame in global.css */
     border-radius: 50%;
     background: var(--sky);
     transition: transform 160ms var(--ease-out);
@@ -94,10 +94,10 @@
     outline-offset: -4px;
 }
 
-.hero__handle--tl { top: -1px; left: -1px; }
-.hero__handle--tr { top: -1px; left: calc(100% + 1px); }
-.hero__handle--bl { top: calc(100% + 1px); left: -1px; }
-.hero__handle--br { top: calc(100% + 1px); left: calc(100% + 1px); }
+.hero__handle--tl { top: -0.75px; left: -0.75px; }
+.hero__handle--tr { top: -0.75px; left: calc(100% + 0.75px); }
+.hero__handle--bl { top: calc(100% + 0.75px); left: -0.75px; }
+.hero__handle--br { top: calc(100% + 0.75px); left: calc(100% + 0.75px); }
 
 @media (pointer: coarse) {
     .hero__handle {
@@ -107,7 +107,7 @@
     }
 
     .hero__handle::before {
-        inset: 17px;
+        inset: 18.5px;
     }
 }
 
@@ -199,7 +199,7 @@
 .float__box {
     position: absolute;
     inset: -6px;
-    border: 2px solid var(--orange);
+    border: 1.5px solid var(--sky);
     opacity: 0;
     visibility: hidden;
     pointer-events: auto;
@@ -231,16 +231,16 @@
 .float__rotate::before {
     bottom: 0;
     height: 22px;
-    margin-left: -1px;
-    border-left: 2px solid var(--orange);
+    margin-left: -0.75px;
+    border-left: 1.5px solid var(--sky);
 }
 
 .float__rotate::after {
-    top: 7px;
-    width: 12px;
-    height: 12px;
-    margin-left: -6px;
-    border: 2px solid var(--sky);
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    border: 1.5px solid var(--sky);
     border-radius: 50%;
     background: #ffffff;
     transition: transform 160ms var(--ease-out);
@@ -254,7 +254,7 @@
     }
 
     .float__rotate::after {
-        top: 19px;
+        top: 18px;
     }
 
     /* Push the touch targets outward, leaving the middle of small objects free to drag. */
