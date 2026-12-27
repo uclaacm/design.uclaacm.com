@@ -59,7 +59,6 @@
 .whatis__picture img {
     width: 100%;
     height: auto;
-    transition: transform 300ms var(--ease-out);
 }
 
 .whatis__title {

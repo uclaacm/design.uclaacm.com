@@ -3,7 +3,10 @@ import { useFloaters } from "./useFloaters"
 import { useResizable } from "./useResizable"
 import "../../styles/HeroSection.css"
 
-/** Objects around the fox. Click one with an `alt` image to flip its state. */
+/**
+ * Objects around the fox. Each can be moved, resized and rotated.
+ * Click one with an `alt` image to flip its state.
+ */
 const objects = [
     { id: "toggle-a", src: "/images/Button-On.svg", alt: "/images/Button-Off.svg" },
     { id: "toggle-b", src: "/images/Button-Off.svg", alt: "/images/Button-On.svg" },
@@ -13,6 +16,8 @@ const objects = [
     { id: "swatch-b", src: "/images/Pantone.svg" },
     { id: "slider", src: "/images/Scroll-Design.svg" },
 ]
+
+const corners = ["tl", "tr", "bl", "br"]
 
 function HeroSection() {
     const [flipped, setFlipped] = useState<ReadonlySet<string>>(new Set())
@@ -68,7 +73,15 @@ function HeroSection() {
                         aria-hidden="true"
                     >
                         <div className="float__bob">
-                            <img key={String(flipped.has(id))} src={alt && flipped.has(id) ? alt : src} alt="" draggable="false" />
+                            <div className="float__art" data-art>
+                                <img key={String(flipped.has(id))} src={alt && flipped.has(id) ? alt : src} alt="" draggable="false" />
+                            </div>
+                            <div className="float__box" data-box>
+                                <span className="float__rotate" data-transform="rotate" />
+                                {corners.map((corner) => (
+                                    <span key={corner} className={`hero__handle hero__handle--${corner}`} data-transform={corner} />
+                                ))}
+                            </div>
                         </div>
                     </div>
                 ))}
