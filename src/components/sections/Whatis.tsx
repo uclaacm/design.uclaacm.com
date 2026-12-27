@@ -1,7 +1,4 @@
-import type { PointerEvent } from "react"
 import "../../styles/Whatis.css"
-
-const PARALLAX = 12
 
 const work = [
     {
@@ -20,20 +17,6 @@ const work = [
         body: "We work with startups, UCLA student organizations, and small businesses to create beautifully designed and scalable interfaces.",
     },
 ]
-
-/** Shift the picture against the pointer for a little depth. */
-function tilt(e: PointerEvent<HTMLDivElement>) {
-    if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const box = e.currentTarget.getBoundingClientRect()
-    const x = (e.clientX - box.left) / box.width - 0.5
-    const y = (e.clientY - box.top) / box.height - 0.5
-    const img = e.currentTarget.querySelector("img")!
-    img.style.transform = `scale(1.1) translate(${-x * PARALLAX * 2}px, ${-y * PARALLAX * 2}px)`
-}
-
-function untilt(e: PointerEvent<HTMLDivElement>) {
-    e.currentTarget.querySelector("img")!.style.transform = ""
-}
 
 function Whatis() {
     return (
@@ -59,7 +42,7 @@ function Whatis() {
                 <ul className="whatis__work">
                     {work.map(({ image, title, body }) => (
                         <li key={title} className="whatis__item rise">
-                            <div className="frame" onPointerMove={tilt} onPointerLeave={untilt}>
+                            <div className="frame">
                                 <div className="whatis__picture">
                                     <img src={image} width="360" height="360" loading="lazy" alt="" />
                                 </div>
