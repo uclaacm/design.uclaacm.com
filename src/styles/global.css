@@ -151,7 +151,7 @@ button {
 }
 
 ::selection {
-    background: #c5e6f7;
+    background: var(--orange);
     color: var(--ink);
     -webkit-text-fill-color: var(--ink); /* gradient text is transparent otherwise */
 }
